@@ -11,8 +11,8 @@
 
 
 /// The initial number of space allocated for the vector
-#define INITIAL_PAD 8
-#define INITIAL_CAP 16
+#define INITIAL_L 2
+#define INITIAL_R 8
 
 enum resize_action {
     SHRINK_LEFT,
@@ -30,14 +30,17 @@ enum resize_action {
 typedef struct JVEC {
     // Address of array contained in the vector
     void** head;
-    // first index taking the pad into account
+    // first index taking free left space into account
     void** start;
     // The current len of the vector 
     size_t len;
-    // The current capacity of the vector
-    size_t cap;
-    // current allocated pad (pre-allocated space before start of vector)    
-    size_t pad_alloc;
+
+    size_t l_space;
+    size_t r_space;
+
+    size_t l_growth;
+    size_t r_growth;
+
     // user supplied free function to use on vector's items
     void (*free_func)(void* item);
 
@@ -98,7 +101,7 @@ void* JVEC_pop(JVEC* vec);
  * \param[in] index The index of the item in the vector you wish to remove
  * \return 0 on success, 1 on failure
  */
-int JVEC_remove_at(JVEC *vec, void* data_ptr);
+void* JVEC_remove(JVEC *vec, size_t idx);
 
 /**
  * Get the current len of the given vector.
