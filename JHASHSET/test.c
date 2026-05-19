@@ -24,7 +24,8 @@ void test_create_set(void) {
 
 void test_free(void) {
     JHASHSET* set = JHASHSET_new(string_hash, string_compare);
-    //assert(JHASHSET_free(set) == 0);
+    JHASHSET_free(&set);
+    assert(set == NULL);
     printf("test_free passed\n");
 }
 
@@ -260,6 +261,7 @@ void fuzz_test(size_t num, size_t iter) {
 
 int main(void) {
     test_create_set();
+    test_free();
     test_add_and_get(10000);
     test_remove(10000);
     test_collision(10000);

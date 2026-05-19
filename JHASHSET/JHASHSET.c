@@ -4,9 +4,9 @@
 
 int resize_set(JHASHSET* set, int action);
 bool find_idx(JHASHSET* set, void* val, size_t* found_index);
-bool find_empty(JHASHSET* set, void* val, size_t* found_index);
+bool find_empty(JHASHSET* set, void* val, size_t* found_index, size_t* hash_ret);
 
-JHASHSET* JHASHSET_new(size_t (*hash_func) (void* val), bool (*val_compare_func) (void* val1, void* val2)) {
+JHASHSET* JHASHSET_new(size_t (*hash_func) (void* val), int (*val_compare_func) (const void* val1, const void* val2)) {
     // Allocate a new hashset
     JHASHSET* new_set = (JHASHSET*) calloc(1, sizeof(*new_set));
     if (!new_set) {
@@ -45,8 +45,9 @@ int JHASHSET_add(JHASHSET* set, void* val) {
     JHASHSET_ENTRY* entry;
 
     /* get index from val */
+    size_t hash = 0;
     retry:
-    if (!find_empty(set, val, &index)) {
+    if (!find_empty(set, val, &index, &hash)) {
         resize_set(set, true);
         goto retry; //sorry big E.W.
     }
@@ -55,9 +56,10 @@ int JHASHSET_add(JHASHSET* set, void* val) {
     /* Add value with corresponding val to set */
     entry = set->vector+index;
     entry->val = val;
+    entry->hash = hash;
 
     // only increment num of elements if this isn't replacing a pre-existing element
-    if (!(entry->state == IN_USE)) {
+    if (entry->state != IN_USE) {
         set->occupied++;
         entry->state = IN_USE;
     }
@@ -106,6 +108,7 @@ bool JHASHSET_has(JHASHSET* set, void* val) {
 void JHASHSET_free(JHASHSET** set_ptr) {
     free((*set_ptr)->vector);
     free(*set_ptr);
+    *set_ptr = NULL;
 }
 
 
@@ -121,7 +124,8 @@ bool find_idx(JHASHSET* set, void* val, size_t* found_index) {
     size_t mask = (set->capacity-1); // assume power of 2 size
     size_t initial_index = set->hash_func(val) & mask;
 
-    for(size_t i = 0; i < set->capacity; i++) {
+    size_t cap = set->capacity;
+    for(size_t i = 0; i < cap; i++) {
 
         size_t new_idx = (initial_index + i) & mask;
         entry = set->vector+new_idx;
@@ -129,7 +133,7 @@ bool find_idx(JHASHSET* set, void* val, size_t* found_index) {
 
         if (state == EMPTY) { return false; }
 
-        int match = (state & IN_USE) && set->val_compare_func(val, entry->val);
+        int match = (state & IN_USE) && set->val_compare_func(val, entry->val) == 0;
 
         if (match) {
             *found_index = new_idx;
@@ -141,26 +145,30 @@ bool find_idx(JHASHSET* set, void* val, size_t* found_index) {
 /*
  Search for either an empty space or the exact val. Uses linear probing.
  */
-bool find_empty(JHASHSET* set, void* val, size_t* found_index) {
-    // offset from starting position
-    JHASHSET_ENTRY* entry;
-   
+bool find_empty(JHASHSET* set, void* val, size_t* found_index, size_t* hash_ret) {
+  
+    size_t hash = set->hash_func(val);
+    *hash_ret = hash;
     size_t mask = (set->capacity-1); // assume power of 2 size
-    size_t initial_index = set->hash_func(val) & mask;
+    size_t initial_index = hash & mask;
 
     size_t first_tomb = SIZE_MAX;
 
-    for(size_t i = 0; i < set->capacity; i++) {
+    size_t cap = set->capacity;
+    for(size_t i = 0; i < cap; i++) {
 
         size_t new_idx = (initial_index + i) & mask;
 
-        entry = set->vector+new_idx;
+        JHASHSET_ENTRY* entry = set->vector+new_idx;
         uint8_t state = entry->state;
 
 
-        if (state == IN_USE && set->val_compare_func(val, entry->val)) {
-            *found_index = new_idx;
-            return true;
+        if (state == IN_USE && entry->hash == hash) {
+            // only compare vals if hashes are same
+            if (set->val_compare_func(val, entry->val) == 0) {
+                *found_index = new_idx;
+                return true;
+            }
         }
 
         if (state == TOMB && first_tomb == SIZE_MAX) {

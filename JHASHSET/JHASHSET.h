@@ -21,6 +21,8 @@
  * An entry in the hashset data structure. Holds value
  */
 typedef struct JHASHSET_ENTRY {
+    // hash value for this entry. Allows for quicker comparisons
+    size_t hash;
     /// Value for the entry, data held
     void* val;
     // current state of the entry, macros defined above
@@ -36,7 +38,7 @@ typedef struct JHASHSET {
     size_t (*hash_func)(void* value);
 
     /// Function needed to compare values of some data type
-    bool (*val_compare_func)(void* val1, void* val2);
+    int (*val_compare_func)(const void* val1, const void* val2);
 
     /// The array that will hold the entries
     JHASHSET_ENTRY* vector;
@@ -54,7 +56,7 @@ typedef struct JHASHSET {
  * @param[in] value_compare_func
  * \return A new heap allocated hashset
  */
-JHASHSET* JHASHSET_new(size_t (*hash_func) (void* value), bool (*value_compare_func) (void* value1, void* value2));
+JHASHSET* JHASHSET_new(size_t (*hash_func) (void* value), int (*value_compare_func) (const void* value1, const void* value2));
 
 /**
  * Frees the hashset data structure. Values should be freed by user.
