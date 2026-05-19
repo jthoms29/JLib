@@ -38,11 +38,12 @@ typedef struct JVEC {
     size_t l_space;
     size_t r_space;
 
-    size_t l_growth;
-    size_t r_growth;
+    // user supplied comparision function, used for sorting
+    int (*comp_func)(const void* item1, const void* item2);
 
     // user supplied free function to use on vector's items
     void (*free_func)(void* item);
+
 
 } JVEC;
 
@@ -51,7 +52,7 @@ typedef struct JVEC {
  * \param[in] item_free_func Pointer to function that frees datatype held by this vector
  * \return Pointer to new vector on success, NULL on failure
  */
-JVEC* JVEC_new( void (*item_free_func)(void* item) );
+JVEC* JVEC_new( void (*item_free_func)(void* item), int (*comp_func)(const void* item1, const void* item2));
 
 
 static inline void* JVEC_get(JVEC* vec, size_t idx) {
@@ -109,6 +110,9 @@ void* JVEC_remove(JVEC *vec, size_t idx);
  \return len on success, -1 on failure
  */
 long JVEC_len(JVEC* vec);
+
+
+int JVEC_sort(JVEC* vec);
 
 /**
  * Free the specified JVEC. Uses free function passed in on intitialization.

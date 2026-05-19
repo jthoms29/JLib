@@ -2,47 +2,42 @@
 #include <stddef.h>
 #include <string.h>
 #include <assert.h>
-
+#include <stdint.h>
 
 static inline int JVEC_resize(JVEC* vec, enum resize_action act) {
   
-    size_t old_l_growth = vec->l_growth;
     size_t old_l = vec->l_space;
-
-    size_t old_r_growth = vec->r_growth;
     size_t old_r = vec->r_space;
 
+    size_t new_l = old_l;
+    size_t new_r = old_r;
 
-    size_t new_l_growth = old_l_growth;
-    size_t new_l;
 
-    size_t new_r_growth = old_r_growth;
-    size_t new_r;
-
+    size_t len = vec->len;
     switch (act) {
-        case GROW_RIGHT: 
-            new_r_growth = old_r_growth+1; 
+        case GROW_RIGHT:
+            new_r = len; 
             break;
         case SHRINK_RIGHT:
-            assert(old_r_growth >= 0); // can't shrink beyond initial size
-            new_r_growth = old_r_growth-1;
+            assert(old_r >= INITIAL_R*2);
+            new_r = old_r / 2;
             break;
         
-        case GROW_LEFT: 
-            new_l_growth = old_l_growth+1;
+        case GROW_LEFT:
+            new_l = len;
             break;
         case SHRINK_LEFT: 
-            assert(old_l_growth >= 0); // can't shrink beyond initial size
-            new_l_growth = old_l_growth-1; 
+            assert(old_l >= INITIAL_L*2);
+            new_l = old_l / 2;
             break;
     }
 
-    // no matter how start shifts, the total size of allocated memory will
-    // always be l + len + r
-    new_l = INITIAL_L << new_l_growth;
-    new_r = INITIAL_R << new_r_growth;
-    size_t len = vec->len;
     size_t total_alloc = new_l + len + new_r;
+
+
+    if (act == SHRINK_LEFT) {
+        memmove(vec->head + new_l, vec->start, len*sizeof(void*));
+    }
 
     void** new_head = (void**) realloc(vec->head, (total_alloc) * sizeof(void*));
     if (!new_head) {
@@ -50,19 +45,15 @@ static inline int JVEC_resize(JVEC* vec, enum resize_action act) {
         return 1;
     }
 
-    vec->head = new_head;
-    vec->start = new_head + old_l;
-
-    // if the pad allocation size changed, need to shift start of vector to account for it
-    if (new_l != old_l) {
-        memmove(new_head + new_l, vec->start, vec->len*sizeof(void*));
-        vec->start = new_head + new_l;
+    if (act == GROW_LEFT) {
+        memmove(new_head + new_l, new_head + old_l, len*sizeof(void*));
     }
+    vec->head = new_head;
+    vec->start = new_head + new_l;
+
 
     vec->l_space = new_l;
     vec->r_space = new_r;
-    vec->l_growth = new_l_growth;
-    vec->r_growth = new_r_growth;
 
     return 0;
 }
@@ -70,7 +61,7 @@ static inline int JVEC_resize(JVEC* vec, enum resize_action act) {
 /*
  * initialize a new JVEC. Returns a reference to the heap allocated vec.
  */
-JVEC* JVEC_new(void (*item_free_func)(void* item)) {
+JVEC* JVEC_new(void (*item_free_func)(void* item), int (*comp_func)(const void* item1, const void* item2)) {
     JVEC* vec = (JVEC*) calloc(1, sizeof(*vec));
     if (!vec) {
         perror("Failed to allocate new vec");
@@ -89,12 +80,10 @@ JVEC* JVEC_new(void (*item_free_func)(void* item)) {
     vec->l_space = INITIAL_L;
     vec->r_space = INITIAL_R;
 
-    vec->l_growth = 0;
-    vec->r_growth = 0;
-
     // start address. Leave space at front to account for prepends
     vec->start = array + INITIAL_L;
     vec->free_func = item_free_func;
+    vec->comp_func = comp_func;
     return vec;
 }
 
@@ -115,6 +104,7 @@ static inline int JVEC_append_INLINE(JVEC* vec, void* data) {
     *(vec->start + vec->len) = data;
     vec->len++;
     vec->r_space--;
+
 
     return 0;
 }
@@ -138,6 +128,7 @@ static inline int JVEC_prepend_INLINE(JVEC* vec, void* data) {
 
     vec->len++;
     vec->l_space--;
+
     return 0;
 }
 int JVEC_prepend(JVEC* vec, void* data) {
@@ -263,16 +254,22 @@ void* JVEC_remove(JVEC* vec, size_t idx) {
     JVEC_shift_shrink_INLINE(vec, idx);
     vec->len--;
 
-    // shrink pad if too large
-    if (vec->l_growth >= 1 && (vec->l_space) > vec->len) {
-        printf("shrink left\n");
-        JVEC_resize(vec, SHRINK_LEFT);
+    //shrink pad if too large
+    if (vec->l_space >= INITIAL_L*2 && vec->l_space >= vec->len*2 ) {
+       JVEC_resize(vec, SHRINK_LEFT);
     }
-    if (vec->r_growth >= 1 && (vec->r_space - vec->len) > (vec->len)) {
-        printf("shrink right\n");
-        JVEC_resize(vec, SHRINK_RIGHT);
+    if (vec->r_space >= INITIAL_R*2 && vec->r_space >= vec->len*2) {
+       JVEC_resize(vec, SHRINK_RIGHT);
     }
     return item; 
+}
+
+int JVEC_sort(JVEC* vec) {
+    if (!vec->len || !vec->comp_func) {
+        return -1;
+    }
+    qsort(vec->start, vec->len, sizeof(void*), vec->comp_func);
+    return 0;
 }
 
 
