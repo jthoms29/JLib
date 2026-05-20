@@ -244,7 +244,7 @@ int JVEC_in_before(JVEC* vec, void* data, size_t idx) {
     return 0;
 }
 
-void* JVEC_remove(JVEC* vec, size_t idx) {
+static inline void* JVEC_remove_INLINE(JVEC* vec, size_t idx) {
     size_t len;
     if (!vec || idx >= (len = vec->len)) {
         return NULL;
@@ -262,6 +262,18 @@ void* JVEC_remove(JVEC* vec, size_t idx) {
        JVEC_resize(vec, SHRINK_RIGHT);
     }
     return item; 
+}
+
+void* JVEC_remove(JVEC* vec, size_t idx) {
+    return  JVEC_remove_INLINE(vec, idx);
+}
+
+void* JVEC_pop(JVEC* vec) {
+    size_t len;
+    if ((len = vec->len) == 0) {
+        return NULL;
+    }
+    return JVEC_remove_INLINE(vec, len-1);
 }
 
 int JVEC_sort(JVEC* vec) {

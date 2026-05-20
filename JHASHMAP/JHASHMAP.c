@@ -7,7 +7,7 @@ int resize_table(JHASHMAP* map, int action);
 bool find_idx(JHASHMAP* map, void* key, size_t* found_index);
 bool find_empty(JHASHMAP* map, void* key, size_t* found_index, size_t* hash_ret);
 
-JHASHMAP* JHASHMAP_new(size_t (*hash_func) (void* key), bool (*key_compare_func) (void* key1, void* key2)) {
+JHASHMAP* JHASHMAP_new(size_t (*hash_func) (void* key), int (*key_compare_func) (const void* key1, const void* key2)) {
     // Allocate a new hashmap
     JHASHMAP* new_map = (JHASHMAP*) calloc(1, sizeof(*new_map));
     if (!new_map) {
@@ -60,7 +60,7 @@ int JHASHMAP_add(JHASHMAP* map, void* key, void* value) {
     entry->value = value;
     entry->hash = hash;
     // only increment num of elements if this isn't replacing a pre-existing element
-    if (!(entry->state == IN_USE)) {
+    if (entry->state != IN_USE) {
         map->occupied++;
         entry->state = IN_USE;
     }
@@ -117,7 +117,7 @@ void* JHASHMAP_get(JHASHMAP* map, void* key) {
     }
     JHASHMAP_ENTRY* entry = map->vector+index;
 
-    assert(map->key_compare_func(entry->key, key));
+    //assert(map->key_compare_func(entry->key, key) == 0);
 
     return entry->value;
 }
@@ -162,7 +162,7 @@ bool find_idx(JHASHMAP* map, void* key, size_t* found_index) {
         bool match = false;
         if (state == IN_USE && entry->hash == hash) {
             // only compare keys if hashes match
-            match = map->key_compare_func(key, entry->key);
+            match = map->key_compare_func(key, entry->key) == 0;
         }
 
         if (match) {
@@ -194,7 +194,7 @@ bool find_empty(JHASHMAP* map, void* key, size_t* found_index, size_t* hash_ret)
 
         if (state == IN_USE && entry->hash == hash) {
             // only compare keys if hashes are same
-            if (map->key_compare_func(key, entry->key)) {
+            if (map->key_compare_func(key, entry->key) == 0) {
                 *found_index = new_idx;
                 return true;
            }
