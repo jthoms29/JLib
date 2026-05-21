@@ -8,6 +8,9 @@
 #include <stdint.h>
 #include <pthread.h>
 
+
+#define INITIAL_NODE_ALLOC 64
+
 /** 
  * Node that make up the body of the linked list
  */

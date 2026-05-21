@@ -108,7 +108,7 @@ int JTHREAD_IPC_send(JTHREAD_DIR* dir, pthread_t thread, void* message) {
 }
 
 int JTHREAD_IPC_reply(JTHREAD_DIR* dir, pthread_t thread, void* message) {
-    if (!dir | !thread) {
+    if (!dir || !thread) {
         return -1;
     }
 
@@ -143,7 +143,7 @@ int JTHREAD_IPC_reply(JTHREAD_DIR* dir, pthread_t thread, void* message) {
 void JTHREAD_IPC_thread_init(JTHREAD_DIR* dir) {
     pthread_mutex_lock(&dir->init_tex);
     if (!dir->started) {
-        pthread_cond_wait(&dir->init_cond, NULL);
+        pthread_cond_wait(&dir->init_cond, &dir->init_tex);
     }
     pthread_mutex_unlock(&dir->init_tex);
 }
@@ -174,116 +174,3 @@ JMESSAGE* JTHREAD_IPC_get_message(JTHREAD_DIR* dir) {
 
 
 
-void* hello(void*) {
-    printf("this is thread %ld\n", pthread_self());
-    return 0;
-}
-
-pthread_t test1;
-pthread_t test2;
-
-JTHREAD_DIR* queue_dir;
-
-
-void* test_send(void* id) {
-    JTHREAD_IPC_thread_init(queue_dir);
-    pthread_t main = (pthread_t) id;
-    char* message = calloc(6, sizeof(char));
-    strcpy(message, "hello");
-    JTHREAD_IPC_send(queue_dir, main, (void*) message);
-    return NULL;
-}
-
-void* test1_send(void*) {
-        JTHREAD_IPC_thread_init(queue_dir);
-        char* message = calloc(10, sizeof(char));
-        strcpy(message, "hello t1");
-
-        for (int i = 0; i < 10000; i++) {
-        JTHREAD_IPC_send(queue_dir, test2, (void*) message);
-        JMESSAGE* mes = JTHREAD_IPC_get_message(queue_dir);
-        if (!mes) {
-            printf("t1 message is null\n");
-        }
-        else {
-            printf("%s\n", (char*) mes->message);
-        }
-        //JTHREAD_IPC_reply(queue_dir, test1, (void*) message);
-    }
-}
-
-void* test2_send(void* id) {
-    JTHREAD_IPC_thread_init(queue_dir);
-    char* message = calloc(10, sizeof(char));
-    strcpy(message, "hello t2");
-
-    for (int i = 0; i < 10000; i++) {
-        JTHREAD_IPC_send(queue_dir, (pthread_t) id, (void*) message);
-
-        JMESSAGE* mes = JTHREAD_IPC_get_message(queue_dir);
-        if (!mes) {
-            printf("t2 message is null\n");
-        }
-        else {
-            printf("%s\n", (char*) mes->message);
-        }
-
-        JTHREAD_IPC_reply(queue_dir, test1, (void*) message);
-    }
-}
-
-
-int main(void) {
-    queue_dir = JTHREAD_DIR_new();
-    pthread_mutex_lock(&queue_dir->init_tex);
-    pthread_create(&test1, NULL, test1_send, (void*) pthread_self());
-    pthread_create(&test2, NULL, test2_send, (void*) pthread_self());
-    JTHREAD_DIR_new_queue(queue_dir, pthread_self());
-    JTHREAD_DIR_new_queue(queue_dir, test1);
-    JTHREAD_DIR_new_queue(queue_dir, test2);
-   
-    queue_dir->started = 1;
-    pthread_cond_signal(&queue_dir->init_cond);
-    pthread_mutex_unlock(&queue_dir->init_tex);
-    
-   // pthread_join(test1, NULL);
-    //pthread_join(test2, NULL );
-    JMESSAGE_QUEUE* queue1 = JTHREAD_DIR_get_queue(queue_dir, test1);
-    if (!queue1) {
-        printf("test1's queue doesn't exist.\n");
-    }
-    JMESSAGE_QUEUE* queue2 = JTHREAD_DIR_get_queue(queue_dir, test2);
-    if (!queue2) {
-        printf("test2's queue doesn't exist.\n");
-
-    }
-
-    /*
-    char* message = "This is a new message\n";
-    if (JTHREAD_IPC_reply(queue_dir, test1, (void*) message)) {
-        printf("Issue sending.\n");
-    }
-
-    char* message2 = "another message\n";
-    if (JTHREAD_IPC_reply(queue_dir, test2, (void*) message2)) {
-        printf("Issue sending.\n");
-    }
-
-    JMESSAGE_QUEUE* t1q = JTHREAD_DIR_get_queue(queue_dir, test1);
-    JMESSAGE* messagebox = (JMESSAGE*) JLIST_pop(t1q->list);
-    printf("%s\n", (char*) messagebox->message);
-
-    t1q = JTHREAD_DIR_get_queue(queue_dir, test2);
-    messagebox = (JMESSAGE*) JLIST_pop(t1q->list);
-    printf("%s\n", (char*) messagebox->message);
-    */
-
-    pthread_join(test1, NULL);
-    pthread_join(test2, NULL );
-    /*
-    JMESSAGE* mes;
-    while ((mes = JTHREAD_IPC_get_message(queue_dir))) {
-        printf("%s\n", (char*) mes->message);
-    }
-        */
-}

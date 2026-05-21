@@ -74,8 +74,8 @@ size_t force_collide(void* key) {
 }
 
 /* Comparator function for strings */
-bool string_compare(void* key1, void* key2) {
-    return strcmp((char*)key1, (char*)key2) == 0;
+int string_compare(const void* key1, const void* key2) {
+    return strcmp((char*)key1, (char*)key2);
 }
 
 size_t int_hash(void* key) {
@@ -83,6 +83,7 @@ size_t int_hash(void* key) {
     return (size_t) num;
 }
 
-bool int_compare(void* key1, void* key2) {
-    return RETRV_INT(key1) == RETRV_INT(key2);
+
+int int_compare(const void* key1, const void* key2) {
+    return RETRV_INT(key2) - RETRV_INT(key1);
 }

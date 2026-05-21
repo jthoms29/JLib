@@ -27,9 +27,9 @@ size_t force_collide(void* key);
 
 
 /* Comparator function for strings */
-bool string_compare(void* key1, void* key2);
+int string_compare(const void* key1, const void* key2);
 
 
 size_t int_hash(void* key);
 
-bool int_compare(void* key1, void* key2);
+int int_compare(const void* key1, const void* key2);

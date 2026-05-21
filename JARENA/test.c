@@ -120,12 +120,19 @@ static void test_free_arena(void) {
     printf("test_free_arena passed\n");
 }
 
-static void test_general(void) {
+static void large_alloc(void) {
     JARENA* arena = JARENA_new();
 
-    char* alloc = (char*) JARENA_alloc(arena, 6);
+    char** alloc;
+    alloc = (char**) JARENA_alloc(arena, sizeof(*alloc) * 10000);
 
-    strcpy(alloc, "hello");
+    for (size_t i = 0; i < 10000; i++) {
+        char* rand = (char*) JARENA_alloc(arena, sizeof(rand)*65);
+    }
+
+    printf("%ld\n", arena->allocated_bytes);
+    JARENA_free(arena);
+    printf("Large alloc passed\n");
 }
 
 int main(void) {
@@ -136,7 +143,7 @@ int main(void) {
     test_multiple_blocks_created();
     test_free_arena();
 
-    test_general();
+    large_alloc();
     printf("All JARENA tests passed!\n");
     return 0;
 }

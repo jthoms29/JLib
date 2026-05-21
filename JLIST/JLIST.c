@@ -9,11 +9,14 @@
 JLIST* JLIST_new( int (*comparator)(void* e1, void* e2), void (*item_free_func)(void* item) ) {
 
     // allocate a new list
-    JLIST* list = (JLIST*) calloc(1,sizeof(JLIST));
+    JLIST* list = calloc(1,sizeof(JLIST));
     if (!list) {
         perror("Failed to allocate list:");
         return NULL;
     }
+
+    // allocate a block of entries
+    JNODE* nodes = calloc(INITIAL)
 
     // set default values
     list->head = NULL;
