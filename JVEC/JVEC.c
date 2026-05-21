@@ -16,7 +16,7 @@ static inline int JVEC_resize(JVEC* vec, enum resize_action act) {
     size_t len = vec->len;
     switch (act) {
         case GROW_RIGHT:
-            new_r = len; 
+            new_r = (len > 0) ? len : INITIAL_R; 
             break;
         case SHRINK_RIGHT:
             assert(old_r >= INITIAL_R*2);
@@ -24,7 +24,7 @@ static inline int JVEC_resize(JVEC* vec, enum resize_action act) {
             break;
         
         case GROW_LEFT:
-            new_l = len;
+            new_l = (len > 0) ? len : INITIAL_L;
             break;
         case SHRINK_LEFT: 
             assert(old_l >= INITIAL_L*2);
@@ -97,7 +97,9 @@ static inline int JVEC_append_INLINE(JVEC* vec, void* data) {
     }
     // grow vec if needed
     if (!vec->r_space) {
-        JVEC_resize(vec, GROW_RIGHT);
+        if (JVEC_resize(vec, GROW_RIGHT)) {
+            printf("whoops\n");  
+        }
     }
 
     // set next open index to new element
