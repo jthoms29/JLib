@@ -1,0 +1,73 @@
+\doxysection{JLIST.\+h}
+\hypertarget{JLIST_8h_source}{}\label{JLIST_8h_source}\index{JLIST/JLIST.h@{JLIST/JLIST.h}}
+\mbox{\hyperlink{JLIST_8h}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{preprocessor}{\#ifndef\ JLIST\_H}}
+\DoxyCodeLine{00002\ \textcolor{preprocessor}{\#define\ JLIST\_H}}
+\DoxyCodeLine{00003\ }
+\DoxyCodeLine{00004\ }
+\DoxyCodeLine{00006\ }
+\DoxyCodeLine{00007\ \textcolor{preprocessor}{\#include\ <stdlib.h>}}
+\DoxyCodeLine{00008\ \textcolor{preprocessor}{\#include\ <stdint.h>}}
+\DoxyCodeLine{00009\ \textcolor{preprocessor}{\#include\ <pthread.h>}}
+\DoxyCodeLine{00010\ }
+\DoxyCodeLine{00014\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{struct\ }\mbox{\hyperlink{structJNODE}{JNODE}}\ \{}
+\DoxyCodeLine{00015\ }
+\DoxyCodeLine{00017\ \ \ \ \ \textcolor{keywordtype}{void}*\ \mbox{\hyperlink{structJNODE_a117b6641383bcc1378da85b8f00e07ea}{item}};}
+\DoxyCodeLine{00018\ }
+\DoxyCodeLine{00020\ \ \ \ \ \textcolor{keyword}{struct\ }\mbox{\hyperlink{structJNODE}{JNODE}}*\ \mbox{\hyperlink{structJNODE_ac0eb0530eee10a1501df0fcaac675d11}{prev}};}
+\DoxyCodeLine{00021\ }
+\DoxyCodeLine{00023\ \ \ \ \ \textcolor{keyword}{struct\ }\mbox{\hyperlink{structJNODE}{JNODE}}*\ \mbox{\hyperlink{structJNODE_a3f4c2545c9d284962140777d9b5b862a}{next}};}
+\DoxyCodeLine{00024\ \}\ \mbox{\hyperlink{structJNODE}{JNODE}};}
+\DoxyCodeLine{00025\ }
+\DoxyCodeLine{00026\ }
+\DoxyCodeLine{00030\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{struct\ }\mbox{\hyperlink{structJLIST}{JLIST}}\ \{}
+\DoxyCodeLine{00032\ \ \ \ \ \mbox{\hyperlink{structJNODE}{JNODE}}*\ \mbox{\hyperlink{structJLIST_aed94dfa7eda173bf9a9a210e4518933b}{head}};}
+\DoxyCodeLine{00033\ }
+\DoxyCodeLine{00035\ \ \ \ \ \mbox{\hyperlink{structJNODE}{JNODE}}*\ \mbox{\hyperlink{structJLIST_a6b10f81bda601ca624b102e56018e609}{tail}};}
+\DoxyCodeLine{00036\ }
+\DoxyCodeLine{00038\ \ \ \ \ \mbox{\hyperlink{structJNODE}{JNODE}}*\ \mbox{\hyperlink{structJLIST_a7a9a54ed9c251bcb1e53e2a902c93998}{cur}};}
+\DoxyCodeLine{00039\ }
+\DoxyCodeLine{00041\ \ \ \ \ \textcolor{keywordtype}{size\_t}\ \mbox{\hyperlink{structJLIST_aa76da5f0eb45003248ab222675a24bae}{length}};}
+\DoxyCodeLine{00042\ }
+\DoxyCodeLine{00044\ \ \ \ \ int\ (*\mbox{\hyperlink{structJLIST_a399c93dd1e55a2b615172443d8aa79f8}{comparator}})(\textcolor{keywordtype}{void}*\ e1,\ \textcolor{keywordtype}{void}*\ e2);}
+\DoxyCodeLine{00045\ }
+\DoxyCodeLine{00047\ \ \ \ \ void\ (*\mbox{\hyperlink{structJLIST_ac27754d39f20b8d10b120a03d71084e2}{free\_func}})(\textcolor{keywordtype}{void}*\ item);}
+\DoxyCodeLine{00048\ }
+\DoxyCodeLine{00049\ \}\ \mbox{\hyperlink{structJLIST}{JLIST}};}
+\DoxyCodeLine{00050\ }
+\DoxyCodeLine{00057\ \mbox{\hyperlink{structJLIST}{JLIST}}*\ \mbox{\hyperlink{JLIST_8h_aa7de24abe9c6f590031dcd4f133f04ba}{JLIST\_new}}(\ \textcolor{keywordtype}{int}\ (*comparator)(\textcolor{keywordtype}{void}*\ e1,\ \textcolor{keywordtype}{void}*\ e2),\ \textcolor{keywordtype}{void}\ (*item\_free\_func)(\textcolor{keywordtype}{void}*\ item)\ );}
+\DoxyCodeLine{00058\ }
+\DoxyCodeLine{00065\ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{JLIST_8h_a8645893aa44d832a875dd2d372f02af0}{JLIST\_append}}(\mbox{\hyperlink{structJLIST}{JLIST}}\ *list,\ \textcolor{keywordtype}{void}*\ data);}
+\DoxyCodeLine{00066\ }
+\DoxyCodeLine{00067\ }
+\DoxyCodeLine{00074\ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{JLIST_8h_a0e7e96dd671608cc546929238766614c}{JLIST\_prepend}}(\mbox{\hyperlink{structJLIST}{JLIST}}*\ list,\ \textcolor{keywordtype}{void}*\ data);}
+\DoxyCodeLine{00075\ }
+\DoxyCodeLine{00082\ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{JLIST_8h_af49ecc19dcef7464b8926789d5f52df5}{JLIST\_insert}}(\mbox{\hyperlink{structJLIST}{JLIST}}*\ list,\ \textcolor{keywordtype}{void}*\ data);}
+\DoxyCodeLine{00083\ }
+\DoxyCodeLine{00089\ \textcolor{keywordtype}{void}*\ \mbox{\hyperlink{JLIST_8h_a3e7bd0381c8ff27c919271389a48d2e1}{JLIST\_pop}}(\mbox{\hyperlink{structJLIST}{JLIST}}*\ list);}
+\DoxyCodeLine{00090\ }
+\DoxyCodeLine{00091\ }
+\DoxyCodeLine{00097\ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{JLIST_8h_a0215e4cb605a28c253355b9ff17e1fbe}{JLIST\_first}}(\mbox{\hyperlink{structJLIST}{JLIST}}*\ list);}
+\DoxyCodeLine{00098\ }
+\DoxyCodeLine{00104\ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{JLIST_8h_aaa6e4fce9ee110fc42c14db027cc3505}{JLIST\_last}}(\mbox{\hyperlink{structJLIST}{JLIST}}*\ list);}
+\DoxyCodeLine{00105\ }
+\DoxyCodeLine{00111\ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{JLIST_8h_afaf43fb75372c1da0a51891fc36e3b0b}{JLIST\_next}}(\mbox{\hyperlink{structJLIST}{JLIST}}*\ list);}
+\DoxyCodeLine{00112\ }
+\DoxyCodeLine{00118\ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{JLIST_8h_aefa7748f07e3d9b2e9aad34b863bd830}{JLIST\_prev}}(\mbox{\hyperlink{structJLIST}{JLIST}}*\ list);}
+\DoxyCodeLine{00119\ }
+\DoxyCodeLine{00125\ \textcolor{keywordtype}{void}*\ \mbox{\hyperlink{JLIST_8h_ac2bc41906a83cdc91d9c0c1864d426a1}{JLIST\_get}}(\mbox{\hyperlink{structJLIST}{JLIST}}*\ list);}
+\DoxyCodeLine{00126\ }
+\DoxyCodeLine{00127\ }
+\DoxyCodeLine{00133\ \textcolor{keywordtype}{size\_t}\ \mbox{\hyperlink{JLIST_8h_ac8632e44d8496c7c89b5b25a7a521122}{JLIST\_len}}(\mbox{\hyperlink{structJLIST}{JLIST}}*\ list);}
+\DoxyCodeLine{00134\ }
+\DoxyCodeLine{00135\ }
+\DoxyCodeLine{00140\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{JLIST_8h_a6f4eadefe738dc2268a95055fb6d80b3}{JLIST\_sort}}(\mbox{\hyperlink{structJLIST}{JLIST}}*\ list);}
+\DoxyCodeLine{00141\ }
+\DoxyCodeLine{00145\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{JLIST_8h_af98e877b2265082fc2d98e928b884196}{JLIST\_free}}(\mbox{\hyperlink{structJLIST}{JLIST}}*\ list);}
+\DoxyCodeLine{00146\ }
+\DoxyCodeLine{00147\ }
+\DoxyCodeLine{00148\ }
+\DoxyCodeLine{00149\ \textcolor{preprocessor}{\#endif}}
+
+\end{DoxyCode}

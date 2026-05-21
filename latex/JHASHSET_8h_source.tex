@@ -1,0 +1,52 @@
+\doxysection{JHASHSET.\+h}
+\hypertarget{JHASHSET_8h_source}{}\label{JHASHSET_8h_source}\index{JHASHSET/JHASHSET.h@{JHASHSET/JHASHSET.h}}
+\mbox{\hyperlink{JHASHSET_8h}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{preprocessor}{\#ifndef\ JHASHSET\_H}}
+\DoxyCodeLine{00002\ \textcolor{preprocessor}{\#define\ JHASHSET\_H}}
+\DoxyCodeLine{00003\ }
+\DoxyCodeLine{00005\ \textcolor{preprocessor}{\#include\ <stdlib.h>}}
+\DoxyCodeLine{00006\ \textcolor{preprocessor}{\#include\ <math.h>}}
+\DoxyCodeLine{00007\ \textcolor{preprocessor}{\#include\ <stdint.h>}}
+\DoxyCodeLine{00008\ \textcolor{preprocessor}{\#include\ <stdbool.h>}}
+\DoxyCodeLine{00009\ \textcolor{preprocessor}{\#include\ <stddef.h>}}
+\DoxyCodeLine{00010\ \textcolor{preprocessor}{\#include\ <stdio.h>}}
+\DoxyCodeLine{00011\ }
+\DoxyCodeLine{00012\ \textcolor{preprocessor}{\#define\ INITIAL\_CAPACITY\ 20\ }}
+\DoxyCodeLine{00013\ }
+\DoxyCodeLine{00014\ }
+\DoxyCodeLine{00018\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{struct\ }\mbox{\hyperlink{structJHASHSET__ENTRY}{JHASHSET\_ENTRY}}\ \{}
+\DoxyCodeLine{00020\ \ \ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{structJHASHSET__ENTRY_a7dc31b5952d6fa5aa3613c586bc088ed}{in\_use}};}
+\DoxyCodeLine{00021\ }
+\DoxyCodeLine{00023\ \ \ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{structJHASHSET__ENTRY_afb629873880a31d5648e0e4a873c0639}{previously\_in\_use}};}
+\DoxyCodeLine{00024\ }
+\DoxyCodeLine{00026\ \ \ \ \ \textcolor{keywordtype}{void}*\ \mbox{\hyperlink{structJHASHSET__ENTRY_afa14c8573b3b7184e84968ab16afea54}{value}};}
+\DoxyCodeLine{00027\ \}\ \mbox{\hyperlink{structJHASHSET__ENTRY}{JHASHSET\_ENTRY}};}
+\DoxyCodeLine{00028\ }
+\DoxyCodeLine{00029\ }
+\DoxyCodeLine{00033\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{struct\ }\mbox{\hyperlink{structJHASHSET}{JHASHSET}}\ \{}
+\DoxyCodeLine{00035\ \ \ \ \ size\_t\ (*\mbox{\hyperlink{structJHASHSET_a8afea6cc5c8ae7ce91ca1b1c1f8c7f14}{hash\_func}})(\textcolor{keywordtype}{void}*\ value,\ \textcolor{keywordtype}{size\_t}\ set\_capacity);}
+\DoxyCodeLine{00036\ }
+\DoxyCodeLine{00038\ \ \ \ \ bool\ (*\mbox{\hyperlink{structJHASHSET_a38174d9d47c6b50b47c2340b84d8cf74}{value\_compare\_func}})(\textcolor{keywordtype}{void}*\ value1,\ \textcolor{keywordtype}{void}*\ value2);}
+\DoxyCodeLine{00039\ }
+\DoxyCodeLine{00041\ \ \ \ \ \mbox{\hyperlink{structJHASHSET__ENTRY}{JHASHSET\_ENTRY}}*\ \mbox{\hyperlink{structJHASHSET_ac885f22098267dd2d86f18fcbcc31f6a}{vector}};}
+\DoxyCodeLine{00042\ }
+\DoxyCodeLine{00044\ \ \ \ \ \textcolor{keywordtype}{size\_t}\ \mbox{\hyperlink{structJHASHSET_a16c628813c3f3a8794dd61a1a26ab7ab}{occupied}};}
+\DoxyCodeLine{00045\ }
+\DoxyCodeLine{00047\ \ \ \ \ \textcolor{keywordtype}{size\_t}\ \mbox{\hyperlink{structJHASHSET_aefb72f30f357cd6c8ca842b2106bc215}{capacity}};}
+\DoxyCodeLine{00048\ \}\ \mbox{\hyperlink{structJHASHSET}{JHASHSET}};}
+\DoxyCodeLine{00049\ }
+\DoxyCodeLine{00056\ \mbox{\hyperlink{structJHASHSET}{JHASHSET}}*\ \mbox{\hyperlink{JHASHSET_8h_a42861c26eea84a7910180958cfe06cde}{JHASHSET\_new}}(\textcolor{keywordtype}{size\_t}\ (*hash\_func)\ (\textcolor{keywordtype}{void}*\ value,\ \textcolor{keywordtype}{size\_t}\ set\_capcity),\ \textcolor{keywordtype}{bool}\ (*value\_compare\_func)\ (\textcolor{keywordtype}{void}*\ value1,\ \textcolor{keywordtype}{void}*\ value2));}
+\DoxyCodeLine{00057\ }
+\DoxyCodeLine{00061\ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{JHASHSET_8h_a9e869a2d4f8be21f20a1e35a33306af1}{JHASHSET\_free}}(\mbox{\hyperlink{structJHASHSET}{JHASHSET}}*\ set);}
+\DoxyCodeLine{00062\ }
+\DoxyCodeLine{00069\ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{JHASHSET_8h_a8b3eb4a2f877d0560d2360cfe97f4f38}{JHASHSET\_add}}(\mbox{\hyperlink{structJHASHSET}{JHASHSET}}*\ set,\ \textcolor{keywordtype}{void}*\ value);}
+\DoxyCodeLine{00070\ }
+\DoxyCodeLine{00071\ }
+\DoxyCodeLine{00072\ }
+\DoxyCodeLine{00078\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{JHASHSET_8h_a0c09bf81f9b2c7b7f15bdc3a932be2a5}{JHASHSET\_has}}(\mbox{\hyperlink{structJHASHSET}{JHASHSET}}*\ set,\ \textcolor{keywordtype}{void}*\ value);}
+\DoxyCodeLine{00079\ \ \ \ }
+\DoxyCodeLine{00080\ }
+\DoxyCodeLine{00081\ \textcolor{preprocessor}{\#endif}}
+
+\end{DoxyCode}

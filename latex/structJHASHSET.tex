@@ -1,0 +1,32 @@
+\doxysection{JHASHSET Struct Reference}
+\hypertarget{structJHASHSET}{}\label{structJHASHSET}\index{JHASHSET@{JHASHSET}}
+
+
+{\ttfamily \#include $<$JHASHSET.\+h$>$}
+
+\doxysubsubsection*{Public Attributes}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{structJHASHSET_a8afea6cc5c8ae7ce91ca1b1c1f8c7f14}\label{structJHASHSET_a8afea6cc5c8ae7ce91ca1b1c1f8c7f14} 
+size\+\_\+t(\texorpdfstring{$\ast$}{*} {\bfseries hash\+\_\+func} )(void \texorpdfstring{$\ast$}{*}value, size\+\_\+t set\+\_\+capacity)
+\begin{DoxyCompactList}\small\item\em A pointer to a user defined hash function for whatever data-\/type the value is. \end{DoxyCompactList}\item 
+\Hypertarget{structJHASHSET_a38174d9d47c6b50b47c2340b84d8cf74}\label{structJHASHSET_a38174d9d47c6b50b47c2340b84d8cf74} 
+bool(\texorpdfstring{$\ast$}{*} {\bfseries value\+\_\+compare\+\_\+func} )(void \texorpdfstring{$\ast$}{*}value1, void \texorpdfstring{$\ast$}{*}value2)
+\begin{DoxyCompactList}\small\item\em Function needed to compare values of some data type. \end{DoxyCompactList}\item 
+\Hypertarget{structJHASHSET_ac885f22098267dd2d86f18fcbcc31f6a}\label{structJHASHSET_ac885f22098267dd2d86f18fcbcc31f6a} 
+\mbox{\hyperlink{structJHASHSET__ENTRY}{JHASHSET\+\_\+\+ENTRY}} \texorpdfstring{$\ast$}{*} {\bfseries vector}
+\begin{DoxyCompactList}\small\item\em The array that will hold the entries. \end{DoxyCompactList}\item 
+\Hypertarget{structJHASHSET_a16c628813c3f3a8794dd61a1a26ab7ab}\label{structJHASHSET_a16c628813c3f3a8794dd61a1a26ab7ab} 
+size\+\_\+t {\bfseries occupied}
+\begin{DoxyCompactList}\small\item\em the current number of occupied indices of the vector \end{DoxyCompactList}\item 
+\Hypertarget{structJHASHSET_aefb72f30f357cd6c8ca842b2106bc215}\label{structJHASHSET_aefb72f30f357cd6c8ca842b2106bc215} 
+size\+\_\+t {\bfseries capacity}
+\begin{DoxyCompactList}\small\item\em the current capacity of the vector \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+The hashset data structure. Holds a vector of hashset entries. 
+
+The documentation for this struct was generated from the following file\+:\begin{DoxyCompactItemize}
+\item 
+JHASHSET/\mbox{\hyperlink{JHASHSET_8h}{JHASHSET.\+h}}\end{DoxyCompactItemize}

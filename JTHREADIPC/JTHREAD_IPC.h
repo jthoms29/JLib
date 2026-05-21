@@ -31,6 +31,7 @@ typedef struct JTHREAD_DIR {
     int started;
 } JTHREAD_DIR;
 
+JTHREAD_DIR* JTHREAD_DIR_new(void);
 /*
  * Sends a message to the thread of this index in the thread table. Blocks, so
  * will only be awakened when a message is sent back.
@@ -55,6 +56,8 @@ int JTHREAD_IPC_reply(JTHREAD_DIR* dir, pthread_t thread, void* message);
 */
 JTHREAD_DIR* JTRHEAD_DIR_new(void);
 
+void JTHREAD_IPC_thread_init(JTHREAD_DIR* dir);
+JMESSAGE* JTHREAD_IPC_recv(JTHREAD_DIR* dir);
 /*
 
 */

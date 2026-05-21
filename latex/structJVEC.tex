@@ -1,0 +1,56 @@
+\doxysection{JVEC Struct Reference}
+\hypertarget{structJVEC}{}\label{structJVEC}\index{JVEC@{JVEC}}
+
+
+{\ttfamily \#include $<$JVEC.\+h$>$}
+
+\doxysubsubsection*{Public Attributes}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{structJVEC_afdc043e8d6403123d7024fe2803b85af}\label{structJVEC_afdc043e8d6403123d7024fe2803b85af} 
+void \texorpdfstring{$\ast$}{*}\texorpdfstring{$\ast$}{*} {\bfseries head}
+\begin{DoxyCompactList}\small\item\em Address of array contained in the vector. \end{DoxyCompactList}\item 
+\Hypertarget{structJVEC_a6a76bd6050cc6b2e4f31de1b0ed90270}\label{structJVEC_a6a76bd6050cc6b2e4f31de1b0ed90270} 
+size\+\_\+t {\bfseries length}
+\begin{DoxyCompactList}\small\item\em The current length of the vector. \end{DoxyCompactList}\item 
+\Hypertarget{structJVEC_a97ec213dbadd1c777af36e47973a7442}\label{structJVEC_a97ec213dbadd1c777af36e47973a7442} 
+size\+\_\+t {\bfseries capacity}
+\begin{DoxyCompactList}\small\item\em The current capacity of the vector. \end{DoxyCompactList}\item 
+void(\texorpdfstring{$\ast$}{*} \mbox{\hyperlink{structJVEC_a14408cbea56e5fe6ead7ffa82e92f3ac}{free\+\_\+func}} )(void \texorpdfstring{$\ast$}{*}item)
+\item 
+\Hypertarget{structJVEC_a1295e6761e4ac433cae2e3390b4ef3a1}\label{structJVEC_a1295e6761e4ac433cae2e3390b4ef3a1} 
+pthread\+\_\+mutex\+\_\+t {\bfseries vec\+\_\+tex}
+\begin{DoxyCompactList}\small\item\em Mutex variable used to access the vector in each function. \end{DoxyCompactList}\item 
+pthread\+\_\+cond\+\_\+t \mbox{\hyperlink{structJVEC_af6f1316f55b8aa730541d2c50f3946ac}{vec\+\_\+cond}}
+\item 
+int \mbox{\hyperlink{structJVEC_ac3d671f384dd0f1506f21686a1b5e3c4}{readers}}
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+The vector data structure 
+
+\doxysubsection{Member Data Documentation}
+\Hypertarget{structJVEC_a14408cbea56e5fe6ead7ffa82e92f3ac}\label{structJVEC_a14408cbea56e5fe6ead7ffa82e92f3ac} 
+\index{JVEC@{JVEC}!free\_func@{free\_func}}
+\index{free\_func@{free\_func}!JVEC@{JVEC}}
+\doxysubsubsection{\texorpdfstring{free\_func}{free\_func}}
+{\footnotesize\ttfamily void(\texorpdfstring{$\ast$}{*} JVEC\+::free\+\_\+func) (void \texorpdfstring{$\ast$}{*}item)}
+
+Function that is passed to data structure upon initialization; frees the datatype held by the vector \Hypertarget{structJVEC_ac3d671f384dd0f1506f21686a1b5e3c4}\label{structJVEC_ac3d671f384dd0f1506f21686a1b5e3c4} 
+\index{JVEC@{JVEC}!readers@{readers}}
+\index{readers@{readers}!JVEC@{JVEC}}
+\doxysubsubsection{\texorpdfstring{readers}{readers}}
+{\footnotesize\ttfamily int JVEC\+::readers}
+
+The number of threads currently reading from the vector. Since certain functions don\textquotesingle{}t modify the vector, multiple threads are able to call these functions at a time. \Hypertarget{structJVEC_af6f1316f55b8aa730541d2c50f3946ac}\label{structJVEC_af6f1316f55b8aa730541d2c50f3946ac} 
+\index{JVEC@{JVEC}!vec\_cond@{vec\_cond}}
+\index{vec\_cond@{vec\_cond}!JVEC@{JVEC}}
+\doxysubsubsection{\texorpdfstring{vec\_cond}{vec\_cond}}
+{\footnotesize\ttfamily pthread\+\_\+cond\+\_\+t JVEC\+::vec\+\_\+cond}
+
+Condition variable. If a thread calls a function that modifies the vector but there are currently other threads reading from the vector, it will wait on this variable. 
+
+The documentation for this struct was generated from the following file\+:\begin{DoxyCompactItemize}
+\item 
+JVEC/\mbox{\hyperlink{JVEC_8h}{JVEC.\+h}}\end{DoxyCompactItemize}

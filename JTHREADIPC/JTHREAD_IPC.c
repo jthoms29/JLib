@@ -148,7 +148,7 @@ void JTHREAD_IPC_thread_init(JTHREAD_DIR* dir) {
     pthread_mutex_unlock(&dir->init_tex);
 }
 
-JMESSAGE* JTHREAD_IPC_get_message(JTHREAD_DIR* dir) {
+JMESSAGE* JTHREAD_IPC_recv(JTHREAD_DIR* dir) {
     if (!dir) {
         return NULL;
     }
@@ -161,13 +161,11 @@ JMESSAGE* JTHREAD_IPC_get_message(JTHREAD_DIR* dir) {
 
     JMESSAGE* message;
     pthread_mutex_lock(&my_queue->mq_tex);
-    if (my_queue->num_messages == 0) {
-        message = NULL;
+    while (my_queue->num_messages == 0) {
+        pthread_cond_wait(&my_queue->mq_cond, &my_queue->mq_tex);
     }
-    else {
-        message = (JMESSAGE*) JVEC_pop(my_queue->queue);
-        my_queue->num_messages--;
-    }
+    message = (JMESSAGE*) JVEC_pop(my_queue->queue);
+    my_queue->num_messages--;
     pthread_mutex_unlock(&my_queue->mq_tex);
     return message;
 }

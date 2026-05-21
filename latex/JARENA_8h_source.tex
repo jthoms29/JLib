@@ -1,0 +1,43 @@
+\doxysection{JARENA.\+h}
+\hypertarget{JARENA_8h_source}{}\label{JARENA_8h_source}\index{JARENA/JARENA.h@{JARENA/JARENA.h}}
+\mbox{\hyperlink{JARENA_8h}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{preprocessor}{\#\ ifndef\ JARENA\_H}}
+\DoxyCodeLine{00002\ \textcolor{preprocessor}{\#\ define\ JARENA\_H}}
+\DoxyCodeLine{00003\ }
+\DoxyCodeLine{00005\ \textcolor{preprocessor}{\#\ include<stddef.h>}}
+\DoxyCodeLine{00006\ \textcolor{preprocessor}{\#include<stdlib.h>}}
+\DoxyCodeLine{00007\ \textcolor{preprocessor}{\#include<string.h>}}
+\DoxyCodeLine{00008\ }
+\DoxyCodeLine{00009\ \textcolor{preprocessor}{\#define\ BLOCK\_SIZE\ 4096\ }}
+\DoxyCodeLine{00010\ }
+\DoxyCodeLine{00011\ \textcolor{keyword}{typedef}\ \textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{char}\ \mbox{\hyperlink{JARENA_8h_a0c8186d9b9b7880309c27230bbb5e69d}{byte}};\ }
+\DoxyCodeLine{00012\ }
+\DoxyCodeLine{00016\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{struct\ }\mbox{\hyperlink{structJARENA__NODE}{JARENA\_NODE}}\ \{}
+\DoxyCodeLine{00018\ \ \ \ \ \textcolor{keywordtype}{byte}*\ \mbox{\hyperlink{structJARENA__NODE_a45a3192b2e2be71a40e3ac650cf8f148}{mem\_block}};}
+\DoxyCodeLine{00019\ }
+\DoxyCodeLine{00021\ \ \ \ \ \textcolor{keywordtype}{byte}*\ \mbox{\hyperlink{structJARENA__NODE_a3b919cda6151929263eb0309130c9d5b}{cur\_block\_address}};}
+\DoxyCodeLine{00022\ }
+\DoxyCodeLine{00024\ \ \ \ \ \textcolor{keywordtype}{size\_t}\ \mbox{\hyperlink{structJARENA__NODE_ae2cee505d82f298df6d82d2e727f9b53}{size}};}
+\DoxyCodeLine{00025\ }
+\DoxyCodeLine{00027\ \ \ \ \ \textcolor{keyword}{struct\ }\mbox{\hyperlink{structJARENA__NODE}{JARENA\_NODE}}*\ \mbox{\hyperlink{structJARENA__NODE_a59cc79e8b28de037103541652db52924}{next}};}
+\DoxyCodeLine{00028\ }
+\DoxyCodeLine{00029\ \}\ \mbox{\hyperlink{structJARENA__NODE}{JARENA\_NODE}};}
+\DoxyCodeLine{00030\ }
+\DoxyCodeLine{00031\ }
+\DoxyCodeLine{00035\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{struct\ }\mbox{\hyperlink{structJARENA}{JARENA}}\ \{}
+\DoxyCodeLine{00037\ \ \ \ \ \mbox{\hyperlink{structJARENA__NODE}{JARENA\_NODE}}*\ \mbox{\hyperlink{structJARENA_a50b8b5e8aac054c54ab9a3b8226ae253}{head}};}
+\DoxyCodeLine{00038\ }
+\DoxyCodeLine{00040\ \ \ \ \ \mbox{\hyperlink{structJARENA__NODE}{JARENA\_NODE}}*\ \mbox{\hyperlink{structJARENA_a6ba9ef1caed37fe545ad37a1d9c53a13}{tail}};}
+\DoxyCodeLine{00041\ }
+\DoxyCodeLine{00043\ \ \ \ \ \textcolor{keywordtype}{size\_t}\ \mbox{\hyperlink{structJARENA_ab01043fcb988914452f99d7509d3a6f7}{allocated\_bytes}};}
+\DoxyCodeLine{00044\ \}\ \mbox{\hyperlink{structJARENA}{JARENA}};}
+\DoxyCodeLine{00045\ }
+\DoxyCodeLine{00050\ \mbox{\hyperlink{structJARENA}{JARENA}}*\ \mbox{\hyperlink{JARENA_8h_a234f2c65908425d86856003156e18f73}{JARENA\_new}}(\textcolor{keywordtype}{void});}
+\DoxyCodeLine{00051\ }
+\DoxyCodeLine{00059\ \textcolor{keywordtype}{byte}*\ \mbox{\hyperlink{JARENA_8h_a7e644c47d9b89015d15522a61dcaea5f}{JARENA\_alloc}}(\mbox{\hyperlink{structJARENA}{JARENA}}*\ arena,\ \textcolor{keywordtype}{size\_t}\ alloc\_amount);}
+\DoxyCodeLine{00060\ }
+\DoxyCodeLine{00066\ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{JARENA_8h_ab27d75c7ab8e910c860c2ffa9dbcde24}{JARENA\_free}}(\mbox{\hyperlink{structJARENA}{JARENA}}*\ arena);}
+\DoxyCodeLine{00067\ \textcolor{preprocessor}{\#\ endif}}
+
+\end{DoxyCode}

@@ -1,0 +1,236 @@
+\doxysection{JHASHMAP/\+JHASHMAP.h File Reference}
+\hypertarget{JHASHMAP_8h}{}\label{JHASHMAP_8h}\index{JHASHMAP/JHASHMAP.h@{JHASHMAP/JHASHMAP.h}}
+{\ttfamily \#include $<$stdlib.\+h$>$}\newline
+{\ttfamily \#include $<$stdint.\+h$>$}\newline
+{\ttfamily \#include $<$stdbool.\+h$>$}\newline
+{\ttfamily \#include $<$stddef.\+h$>$}\newline
+{\ttfamily \#include $<$stdio.\+h$>$}\newline
+\doxysubsubsection*{Classes}
+\begin{DoxyCompactItemize}
+\item 
+struct \mbox{\hyperlink{structJHASHMAP__ENTRY}{JHASHMAP\+\_\+\+ENTRY}}
+\item 
+struct \mbox{\hyperlink{structJHASHMAP}{JHASHMAP}}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Macros}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{JHASHMAP_8h_a5446a5bbb68bb93392b04dfbfa0095af}\label{JHASHMAP_8h_a5446a5bbb68bb93392b04dfbfa0095af} 
+\#define {\bfseries INITIAL\+\_\+\+CAPACITY}~1024
+\begin{DoxyCompactList}\small\item\em Initial number of elements that can be held in map. MUST BE POWER OF 2!! \end{DoxyCompactList}\item 
+\Hypertarget{JHASHMAP_8h_a2b7cf2a3641be7b89138615764d60ba3}\label{JHASHMAP_8h_a2b7cf2a3641be7b89138615764d60ba3} 
+\#define {\bfseries EMPTY}~0x0
+\item 
+\Hypertarget{JHASHMAP_8h_ae17a3a2e3545f97a4575a5584d84558e}\label{JHASHMAP_8h_ae17a3a2e3545f97a4575a5584d84558e} 
+\#define {\bfseries IN\+\_\+\+USE}~0x1
+\item 
+\Hypertarget{JHASHMAP_8h_a8a59e6a18de7f6f2a30715144d98a826}\label{JHASHMAP_8h_a8a59e6a18de7f6f2a30715144d98a826} 
+\#define {\bfseries TOMB}~0x2
+\item 
+\Hypertarget{JHASHMAP_8h_a4b77f6624bbcbdf24f4e3681168a4d9a}\label{JHASHMAP_8h_a4b77f6624bbcbdf24f4e3681168a4d9a} 
+\#define {\bfseries SHRINK}~0
+\item 
+\Hypertarget{JHASHMAP_8h_a9512012dc8428ba1bd4a3ba555335720}\label{JHASHMAP_8h_a9512012dc8428ba1bd4a3ba555335720} 
+\#define {\bfseries GROW}~1
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Typedefs}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{JHASHMAP_8h_a33d0821f0c733f7a8f8d95d72f3fc3e2}\label{JHASHMAP_8h_a33d0821f0c733f7a8f8d95d72f3fc3e2} 
+typedef struct \mbox{\hyperlink{structJHASHMAP__ENTRY}{JHASHMAP\+\_\+\+ENTRY}} {\bfseries JHASHMAP\+\_\+\+ENTRY}
+\item 
+\Hypertarget{JHASHMAP_8h_a8b22e994ecb7e18a4dcd81d35fd09f08}\label{JHASHMAP_8h_a8b22e994ecb7e18a4dcd81d35fd09f08} 
+typedef struct \mbox{\hyperlink{structJHASHMAP}{JHASHMAP}} {\bfseries JHASHMAP}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{structJHASHMAP}{JHASHMAP}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{JHASHMAP_8h_a129a093cd9d794f512501ee4f683827c}{JHASHMAP\+\_\+new}} (size\+\_\+t(\texorpdfstring{$\ast$}{*}hash\+\_\+func)(void \texorpdfstring{$\ast$}{*}key), bool(\texorpdfstring{$\ast$}{*}key\+\_\+compare\+\_\+func)(void \texorpdfstring{$\ast$}{*}key1, void \texorpdfstring{$\ast$}{*}key2))
+\begin{DoxyCompactList}\small\item\em Create a new hashmap. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{JHASHMAP_8h_ae839763eb4fb86644170aab7d2a349a1}{JHASHMAP\+\_\+add}} (\mbox{\hyperlink{structJHASHMAP}{JHASHMAP}} \texorpdfstring{$\ast$}{*}map, void \texorpdfstring{$\ast$}{*}key, void \texorpdfstring{$\ast$}{*}value)
+\begin{DoxyCompactList}\small\item\em Add a key-\/value pair to the hashmap. \end{DoxyCompactList}\item 
+void \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{JHASHMAP_8h_aa47c7f4dc7569043bc104b3de44d21a0}{JHASHMAP\+\_\+remove}} (\mbox{\hyperlink{structJHASHMAP}{JHASHMAP}} \texorpdfstring{$\ast$}{*}map, void \texorpdfstring{$\ast$}{*}key)
+\begin{DoxyCompactList}\small\item\em Remove key-\/value pair from hashmap. \end{DoxyCompactList}\item 
+void \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{JHASHMAP_8h_ae1f928210ebfcf7ae2c108635528d9f6}{JHASHMAP\+\_\+get}} (\mbox{\hyperlink{structJHASHMAP}{JHASHMAP}} \texorpdfstring{$\ast$}{*}map, void \texorpdfstring{$\ast$}{*}key)
+\begin{DoxyCompactList}\small\item\em Get value from hashmap for corresponding key. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{JHASHMAP_8h_abff1871682d33018c16a6c20c8b5f4ee}{JHASHMAP\+\_\+has}} (\mbox{\hyperlink{structJHASHMAP}{JHASHMAP}} \texorpdfstring{$\ast$}{*}map, void \texorpdfstring{$\ast$}{*}key)
+\begin{DoxyCompactList}\small\item\em Checks if provided key exists in map. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{JHASHMAP_8h_a7086435e280c804db58d635081a0cc3a}{JHASHMAP\+\_\+free}} (\mbox{\hyperlink{structJHASHMAP}{JHASHMAP}} \texorpdfstring{$\ast$}{*}\texorpdfstring{$\ast$}{*}map\+\_\+ptr)
+\begin{DoxyCompactList}\small\item\em Free supplied \doxylink{structJHASHMAP}{JHASHMAP}. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Function Documentation}
+\Hypertarget{JHASHMAP_8h_ae839763eb4fb86644170aab7d2a349a1}\label{JHASHMAP_8h_ae839763eb4fb86644170aab7d2a349a1} 
+\index{JHASHMAP.h@{JHASHMAP.h}!JHASHMAP\_add@{JHASHMAP\_add}}
+\index{JHASHMAP\_add@{JHASHMAP\_add}!JHASHMAP.h@{JHASHMAP.h}}
+\doxysubsubsection{\texorpdfstring{JHASHMAP\_add()}{JHASHMAP\_add()}}
+{\footnotesize\ttfamily int JHASHMAP\+\_\+add (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structJHASHMAP}{JHASHMAP}} \texorpdfstring{$\ast$}{*}}]{map,  }\item[{void \texorpdfstring{$\ast$}{*}}]{key,  }\item[{void \texorpdfstring{$\ast$}{*}}]{value }\end{DoxyParamCaption})}
+
+
+
+Add a key-\/value pair to the hashmap. 
+
+Insert a value into the hashmap using the specified key. \begin{DoxyNote}{Note}
+Key must be type that supplied hash function works with. 
+\end{DoxyNote}
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in,out}}  & {\em map} & \doxylink{structJHASHMAP}{JHASHMAP} to be added to \\
+\hline
+\mbox{\texttt{ in}}  & {\em key} & Key used to index supplied value \\
+\hline
+\mbox{\texttt{ in}}  & {\em value} & Value to add to map \\
+\hline
+\end{DoxyParams}
+\begin{DoxyPrecond}{Precondition}
+map, key must be non-\/null, key must be able to be hashed by supplied hash function 
+\end{DoxyPrecond}
+\begin{DoxyPostcond}{Postcondition}
+Key value pair added to map. If pair with given key already exits, it is replaced. If pair is new, occupied count is incremented. If load factor increases enough from insertion, internal vector may resize 
+\end{DoxyPostcond}
+\begin{DoxyReturn}{Returns}
+0 on success, anything else on failure 
+\end{DoxyReturn}
+\Hypertarget{JHASHMAP_8h_a7086435e280c804db58d635081a0cc3a}\label{JHASHMAP_8h_a7086435e280c804db58d635081a0cc3a} 
+\index{JHASHMAP.h@{JHASHMAP.h}!JHASHMAP\_free@{JHASHMAP\_free}}
+\index{JHASHMAP\_free@{JHASHMAP\_free}!JHASHMAP.h@{JHASHMAP.h}}
+\doxysubsubsection{\texorpdfstring{JHASHMAP\_free()}{JHASHMAP\_free()}}
+{\footnotesize\ttfamily void JHASHMAP\+\_\+free (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structJHASHMAP}{JHASHMAP}} \texorpdfstring{$\ast$}{*}\texorpdfstring{$\ast$}{*}}]{map\+\_\+ptr }\end{DoxyParamCaption})}
+
+
+
+Free supplied \doxylink{structJHASHMAP}{JHASHMAP}. 
+
+Frees internal vector of map as well as map itself. \begin{DoxyNote}{Note}
+Data entered into map (keys, values) are NOT freed. 
+\end{DoxyNote}
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in,out}}  & {\em map\+\_\+ptr} & Inderect pointer to allocated \doxylink{structJHASHMAP}{JHASHMAP} \\
+\hline
+\end{DoxyParams}
+\begin{DoxyPrecond}{Precondition}
+map\+\_\+ptr must be indirect pointer to previously allocated \doxylink{structJHASHMAP}{JHASHMAP} 
+\end{DoxyPrecond}
+\begin{DoxyPostcond}{Postcondition}
+internal data structures and map itself are freed. Not data entered into map is freed 
+\end{DoxyPostcond}
+\begin{DoxyReturn}{Returns}
+None 
+\end{DoxyReturn}
+\Hypertarget{JHASHMAP_8h_ae1f928210ebfcf7ae2c108635528d9f6}\label{JHASHMAP_8h_ae1f928210ebfcf7ae2c108635528d9f6} 
+\index{JHASHMAP.h@{JHASHMAP.h}!JHASHMAP\_get@{JHASHMAP\_get}}
+\index{JHASHMAP\_get@{JHASHMAP\_get}!JHASHMAP.h@{JHASHMAP.h}}
+\doxysubsubsection{\texorpdfstring{JHASHMAP\_get()}{JHASHMAP\_get()}}
+{\footnotesize\ttfamily void \texorpdfstring{$\ast$}{*} JHASHMAP\+\_\+get (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structJHASHMAP}{JHASHMAP}} \texorpdfstring{$\ast$}{*}}]{map,  }\item[{void \texorpdfstring{$\ast$}{*}}]{key }\end{DoxyParamCaption})}
+
+
+
+Get value from hashmap for corresponding key. 
+
+Retrieves reference to value associated with key from map, if exists within map \begin{DoxyNote}{Note}
+Key must be type that supplied hash function works with. 
+\end{DoxyNote}
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em map} & \doxylink{structJHASHMAP}{JHASHMAP} value will be retrieved from \\
+\hline
+\mbox{\texttt{ in}}  & {\em key} & Key associated with value to be retrieved \\
+\hline
+\end{DoxyParams}
+\begin{DoxyPrecond}{Precondition}
+map, key must be non-\/null, key must be able to be hashed by supplied hash function 
+\end{DoxyPrecond}
+\begin{DoxyPostcond}{Postcondition}
+None 
+\end{DoxyPostcond}
+\begin{DoxyReturn}{Returns}
+Value that corresponds with key returned if pair exists in map, NULL otherwise. 
+\end{DoxyReturn}
+\Hypertarget{JHASHMAP_8h_abff1871682d33018c16a6c20c8b5f4ee}\label{JHASHMAP_8h_abff1871682d33018c16a6c20c8b5f4ee} 
+\index{JHASHMAP.h@{JHASHMAP.h}!JHASHMAP\_has@{JHASHMAP\_has}}
+\index{JHASHMAP\_has@{JHASHMAP\_has}!JHASHMAP.h@{JHASHMAP.h}}
+\doxysubsubsection{\texorpdfstring{JHASHMAP\_has()}{JHASHMAP\_has()}}
+{\footnotesize\ttfamily bool JHASHMAP\+\_\+has (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structJHASHMAP}{JHASHMAP}} \texorpdfstring{$\ast$}{*}}]{map,  }\item[{void \texorpdfstring{$\ast$}{*}}]{key }\end{DoxyParamCaption})}
+
+
+
+Checks if provided key exists in map. 
+
+Returns boolean indicating if key is currently in map or not \begin{DoxyNote}{Note}
+Key must be type that supplied hash function works with. 
+\end{DoxyNote}
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em map} & \doxylink{structJHASHMAP}{JHASHMAP} where existence of key will be checked \\
+\hline
+\mbox{\texttt{ in}}  & {\em key} & Key to check existence of in map \\
+\hline
+\end{DoxyParams}
+\begin{DoxyPrecond}{Precondition}
+map, key must be non-\/null, key must be able to be hashed by supplied hash function 
+\end{DoxyPrecond}
+\begin{DoxyPostcond}{Postcondition}
+None 
+\end{DoxyPostcond}
+\begin{DoxyReturn}{Returns}
+true if key exists in map, false otherwise 
+\end{DoxyReturn}
+\Hypertarget{JHASHMAP_8h_a129a093cd9d794f512501ee4f683827c}\label{JHASHMAP_8h_a129a093cd9d794f512501ee4f683827c} 
+\index{JHASHMAP.h@{JHASHMAP.h}!JHASHMAP\_new@{JHASHMAP\_new}}
+\index{JHASHMAP\_new@{JHASHMAP\_new}!JHASHMAP.h@{JHASHMAP.h}}
+\doxysubsubsection{\texorpdfstring{JHASHMAP\_new()}{JHASHMAP\_new()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{structJHASHMAP}{JHASHMAP}} \texorpdfstring{$\ast$}{*} JHASHMAP\+\_\+new (\begin{DoxyParamCaption}\item[{size\+\_\+t(\texorpdfstring{$\ast$}{*})(void \texorpdfstring{$\ast$}{*}key)}]{hash\+\_\+func,  }\item[{bool(\texorpdfstring{$\ast$}{*})(void \texorpdfstring{$\ast$}{*}key1, void \texorpdfstring{$\ast$}{*}key2)}]{key\+\_\+compare\+\_\+func }\end{DoxyParamCaption})}
+
+
+
+Create a new hashmap. 
+
+Allocates and returns a new \doxylink{structJHASHMAP}{JHASHMAP}. Functions to hash and compare keys must be supplied. \begin{DoxyNote}{Note}
+Must be freed using JHASHMAP\+\_\+free 
+\end{DoxyNote}
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em hash\+\_\+func} & Pointer to function used to hash keys \\
+\hline
+\mbox{\texttt{ in}}  & {\em key\+\_\+compare\+\_\+func} & Pointer to function used to hash values \\
+\hline
+\end{DoxyParams}
+\begin{DoxyPrecond}{Precondition}
+None 
+\end{DoxyPrecond}
+\begin{DoxyPostcond}{Postcondition}
+New \doxylink{structJHASHMAP}{JHASHMAP} allocated on heap 
+\end{DoxyPostcond}
+\begin{DoxyReturn}{Returns}
+Reference to new \doxylink{structJHASHMAP}{JHASHMAP} 
+\end{DoxyReturn}
+\Hypertarget{JHASHMAP_8h_aa47c7f4dc7569043bc104b3de44d21a0}\label{JHASHMAP_8h_aa47c7f4dc7569043bc104b3de44d21a0} 
+\index{JHASHMAP.h@{JHASHMAP.h}!JHASHMAP\_remove@{JHASHMAP\_remove}}
+\index{JHASHMAP\_remove@{JHASHMAP\_remove}!JHASHMAP.h@{JHASHMAP.h}}
+\doxysubsubsection{\texorpdfstring{JHASHMAP\_remove()}{JHASHMAP\_remove()}}
+{\footnotesize\ttfamily void \texorpdfstring{$\ast$}{*} JHASHMAP\+\_\+remove (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structJHASHMAP}{JHASHMAP}} \texorpdfstring{$\ast$}{*}}]{map,  }\item[{void \texorpdfstring{$\ast$}{*}}]{key }\end{DoxyParamCaption})}
+
+
+
+Remove key-\/value pair from hashmap. 
+
+Remove key-\/value pair that supplied key is associated with from hashmap. \begin{DoxyNote}{Note}
+Key must be type that supplied hash function works with. 
+\end{DoxyNote}
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in,out}}  & {\em map} & \doxylink{structJHASHMAP}{JHASHMAP} that pair will be removed from \\
+\hline
+\mbox{\texttt{ in}}  & {\em key} & Key used to index pair to be removed \\
+\hline
+\end{DoxyParams}
+\begin{DoxyPrecond}{Precondition}
+map, key must be non-\/null, key must be able to be hashed by supplied hash function 
+\end{DoxyPrecond}
+\begin{DoxyPostcond}{Postcondition}
+If pair indexed by key exists in map, it is removed and associated value is returned. Occupied count decremented. If pair does not exist, nothing is done and NULL is returned 
+\end{DoxyPostcond}
+\begin{DoxyReturn}{Returns}
+value previously associated with key if pair exists in map, NULL otherwise 
+\end{DoxyReturn}

@@ -1,0 +1,65 @@
+\doxysection{JHASHMAP.\+h}
+\hypertarget{JHASHMAP_8h_source}{}\label{JHASHMAP_8h_source}\index{JHASHMAP/JHASHMAP.h@{JHASHMAP/JHASHMAP.h}}
+\mbox{\hyperlink{JHASHMAP_8h}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{preprocessor}{\#ifndef\ JHASHMAP\_H}}
+\DoxyCodeLine{00002\ \textcolor{preprocessor}{\#define\ JHASHMAP\_H}}
+\DoxyCodeLine{00003\ }
+\DoxyCodeLine{00005\ \textcolor{preprocessor}{\#include\ <stdlib.h>}}
+\DoxyCodeLine{00006\ \textcolor{preprocessor}{\#include\ <stdint.h>}}
+\DoxyCodeLine{00007\ \textcolor{preprocessor}{\#include\ <stdbool.h>}}
+\DoxyCodeLine{00008\ \textcolor{preprocessor}{\#include\ <stddef.h>}}
+\DoxyCodeLine{00009\ \textcolor{preprocessor}{\#include\ <stdio.h>}}
+\DoxyCodeLine{00010\ }
+\DoxyCodeLine{00011\ \textcolor{preprocessor}{\#define\ INITIAL\_CAPACITY\ 1024\ }}
+\DoxyCodeLine{00012\ \textcolor{preprocessor}{\#define\ EMPTY\ \ 0x0\ }\textcolor{comment}{//\ Indicates\ that\ an\ entry\ is\ empty}}
+\DoxyCodeLine{00013\ \textcolor{preprocessor}{\#define\ IN\_USE\ 0x1\ }\textcolor{comment}{//\ Indicates\ that\ an\ entry\ is\ currently\ in\ use}}
+\DoxyCodeLine{00014\ \textcolor{preprocessor}{\#define\ TOMB\ \ \ 0x2\ }\textcolor{comment}{//\ Indicates\ that\ an\ entry\ was\ previously\ in\ use\ -\/>\ used\ for\ probing}}
+\DoxyCodeLine{00015\ }
+\DoxyCodeLine{00016\ \textcolor{comment}{//\ used\ in\ the\ map\ resize\ function}}
+\DoxyCodeLine{00017\ \textcolor{preprocessor}{\#define\ SHRINK\ 0}}
+\DoxyCodeLine{00018\ \textcolor{preprocessor}{\#define\ GROW\ \ \ 1}}
+\DoxyCodeLine{00019\ }
+\DoxyCodeLine{00020\ \textcolor{comment}{/*}}
+\DoxyCodeLine{00021\ \textcolor{comment}{\ *\ An\ entry\ in\ the\ hashmap\ data\ structure.\ Holds\ key-\/value\ pairs}}
+\DoxyCodeLine{00022\ \textcolor{comment}{\ */}}
+\DoxyCodeLine{00023\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{struct\ }\mbox{\hyperlink{structJHASHMAP__ENTRY}{JHASHMAP\_ENTRY}}\ \{}
+\DoxyCodeLine{00024\ \ \ \ \ \textcolor{comment}{//\ Key\ for\ the\ entry,\ what\ will\ be\ used\ to\ retrieve\ the\ data}}
+\DoxyCodeLine{00025\ \ \ \ \ \textcolor{keywordtype}{void}*\ key;}
+\DoxyCodeLine{00026\ \ \ \ \ \textcolor{comment}{//\ Value\ for\ the\ entry,\ data\ held}}
+\DoxyCodeLine{00027\ \ \ \ \ \textcolor{keywordtype}{void}*\ value;}
+\DoxyCodeLine{00028\ \ \ \ \ \textcolor{comment}{//\ Current\ state\ of\ this\ entry.\ Macros\ defined\ above}}
+\DoxyCodeLine{00029\ \ \ \ \ uint8\_t\ state;}
+\DoxyCodeLine{00030\ \}\ \mbox{\hyperlink{structJHASHMAP__ENTRY}{JHASHMAP\_ENTRY}};}
+\DoxyCodeLine{00031\ }
+\DoxyCodeLine{00032\ }
+\DoxyCodeLine{00033\ \textcolor{comment}{/*}}
+\DoxyCodeLine{00034\ \textcolor{comment}{\ *\ The\ hashmap\ data\ structure.\ Holds\ a\ vector\ of\ hashmap\ entries.}}
+\DoxyCodeLine{00035\ \textcolor{comment}{\ */}}
+\DoxyCodeLine{00036\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{struct\ }\mbox{\hyperlink{structJHASHMAP}{JHASHMAP}}\ \{}
+\DoxyCodeLine{00037\ \ \ \ \ \textcolor{comment}{//\ A\ pointer\ to\ a\ user\ defined\ hash\ function\ for\ whatever\ data-\/type\ the\ key\ is\ }}
+\DoxyCodeLine{00038\ \ \ \ \ size\_t\ (*hash\_func)(\textcolor{keywordtype}{void}*\ key);}
+\DoxyCodeLine{00039\ \ \ \ \ \textcolor{comment}{//\ Function\ needed\ to\ compare\ keys\ of\ some\ data\ type}}
+\DoxyCodeLine{00040\ \ \ \ \ bool\ (*key\_compare\_func)(\textcolor{keywordtype}{void}*\ key1,\ \textcolor{keywordtype}{void}*\ key2);}
+\DoxyCodeLine{00041\ \ \ \ \ \textcolor{comment}{//\ The\ array\ that\ will\ hold\ the\ entries}}
+\DoxyCodeLine{00042\ \ \ \ \ \mbox{\hyperlink{structJHASHMAP__ENTRY}{JHASHMAP\_ENTRY}}*\ vector;}
+\DoxyCodeLine{00043\ \ \ \ \ \textcolor{comment}{//\ the\ current\ number\ of\ occupied\ indices\ of\ the\ vector}}
+\DoxyCodeLine{00044\ \ \ \ \ \textcolor{keywordtype}{size\_t}\ occupied;}
+\DoxyCodeLine{00045\ \ \ \ \ \textcolor{comment}{//\ the\ current\ capacity\ of\ the\ vector}}
+\DoxyCodeLine{00046\ \ \ \ \ \textcolor{keywordtype}{size\_t}\ capacity;}
+\DoxyCodeLine{00047\ \}\ \mbox{\hyperlink{structJHASHMAP}{JHASHMAP}};}
+\DoxyCodeLine{00048\ }
+\DoxyCodeLine{00060\ \mbox{\hyperlink{structJHASHMAP}{JHASHMAP}}*\ \mbox{\hyperlink{JHASHMAP_8h_a129a093cd9d794f512501ee4f683827c}{JHASHMAP\_new}}(\textcolor{keywordtype}{size\_t}\ (*hash\_func)\ (\textcolor{keywordtype}{void}*\ key),\ \textcolor{keywordtype}{bool}\ (*key\_compare\_func)\ (\textcolor{keywordtype}{void}*\ key1,\ \textcolor{keywordtype}{void}*\ key2));}
+\DoxyCodeLine{00061\ }
+\DoxyCodeLine{00075\ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{JHASHMAP_8h_ae839763eb4fb86644170aab7d2a349a1}{JHASHMAP\_add}}(\mbox{\hyperlink{structJHASHMAP}{JHASHMAP}}*\ map,\ \textcolor{keywordtype}{void}*\ key,\ \textcolor{keywordtype}{void}*\ value);}
+\DoxyCodeLine{00076\ }
+\DoxyCodeLine{00089\ \textcolor{keywordtype}{void}*\ \mbox{\hyperlink{JHASHMAP_8h_aa47c7f4dc7569043bc104b3de44d21a0}{JHASHMAP\_remove}}(\mbox{\hyperlink{structJHASHMAP}{JHASHMAP}}*\ map,\ \textcolor{keywordtype}{void}*\ key);}
+\DoxyCodeLine{00090\ }
+\DoxyCodeLine{00103\ \textcolor{keywordtype}{void}*\ \mbox{\hyperlink{JHASHMAP_8h_ae1f928210ebfcf7ae2c108635528d9f6}{JHASHMAP\_get}}(\mbox{\hyperlink{structJHASHMAP}{JHASHMAP}}*\ map,\ \textcolor{keywordtype}{void}*\ key);}
+\DoxyCodeLine{00104\ }
+\DoxyCodeLine{00115\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{JHASHMAP_8h_abff1871682d33018c16a6c20c8b5f4ee}{JHASHMAP\_has}}(\mbox{\hyperlink{structJHASHMAP}{JHASHMAP}}*\ map,\ \textcolor{keywordtype}{void}*\ key);}
+\DoxyCodeLine{00116\ \ \ \ }
+\DoxyCodeLine{00127\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{JHASHMAP_8h_a7086435e280c804db58d635081a0cc3a}{JHASHMAP\_free}}(\mbox{\hyperlink{structJHASHMAP}{JHASHMAP}}**\ map\_ptr);}
+\DoxyCodeLine{00128\ \textcolor{preprocessor}{\#endif}}
+
+\end{DoxyCode}
