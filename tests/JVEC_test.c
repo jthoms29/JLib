@@ -236,7 +236,6 @@ void test_sort(int num) {
     // check if sorted
     for (int i = 0; i < num; i++) {
         int val = RETRV_INT(JVEC_get(vec, i));
-        printf("%d\n", val);
         assert(val == i);
 
     }

@@ -1,6 +1,6 @@
 CC = gcc
 CFLAGS = -g
-CPPFLAGS = -std=c99 -Wall -pedantic -Wextra
+CPPFLAGS = -O2 -std=c99 -Wall -pedantic -Wextra
 
 OBJ_DIR=build/obj
 LIB_DIR=build/lib
@@ -16,7 +16,8 @@ TEST_SRCS = $(wildcard tests/*_test.c)
 TEST_BINS = $(patsubst tests/%.c,$(BIN_DIR)/%,$(TEST_SRCS))
 TEST_TARGETS = $(patsubst $(BIN_DIR)/%, %, $(TEST_BINS))
 
-all: $(LIB_TARGETS) $(TEST_TARGETS)
+.PHONY: links
+all: $(LIB_TARGETS) links
 
 clean:
 	rm -rf build $(TEST_TARGETS)
@@ -55,5 +56,10 @@ $(BIN_DIR)/%_test: tests/%_test.c $(LIB_TARGETS) | $(BIN_DIR)
 	-lJTHREAD_IPC \
 	-o $@
 
-%: $(BIN_DIR)/%
-	ln -sf $^ $@
+
+# shell loop to create test symlinks
+links: $(TEST_BINS)
+	@for f in $(TEST_BINS); do \
+		name=$$(basename $$f); \
+		ln -sfT $$f $$name; \
+	done
