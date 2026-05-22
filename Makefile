@@ -1,0 +1,59 @@
+CC = gcc
+CFLAGS = -g
+CPPFLAGS = -std=c99 -Wall -pedantic -Wextra
+
+OBJ_DIR=build/obj
+LIB_DIR=build/lib
+BIN_DIR=build/bin
+
+# modules without dependencies
+LIB_NO_DEP= JARENA JHASHMAP JHASHSET JHELPER JVEC
+
+LIB_TARGETS = $(patsubst %,$(LIB_DIR)/lib%.a,$(LIB_NO_DEP))
+LIB_TARGETS += $(LIB_DIR)/libJTHREAD_IPC.a
+
+TEST_SRCS = $(wildcard tests/*_test.c)
+TEST_BINS = $(patsubst tests/%.c,$(BIN_DIR)/%,$(TEST_SRCS))
+TEST_TARGETS = $(patsubst $(BIN_DIR)/%, %, $(TEST_BINS))
+
+all: $(LIB_TARGETS) $(TEST_TARGETS)
+
+clean:
+	rm -rf build $(TEST_TARGETS)
+
+# directories
+$(OBJ_DIR) $(LIB_DIR) $(BIN_DIR):
+	mkdir -p $@
+
+# CREATE LIBRARIES ##################################################
+# compile obj files
+$(OBJ_DIR)/%.o: src/%.c | $(OBJ_DIR)
+	$(CC) -c $(CFLAGS) $(CPPFLAGS) -Isrc $< -o $@
+
+# create libs
+$(LIB_DIR)/lib%.a: $(OBJ_DIR)/%.o | $(LIB_DIR)
+	ar rcs $@ $<
+
+# more specific rule for JTHREAD_IPC, has dependencies
+JTHREAD_IPC_OBJS = \
+	$(OBJ_DIR)/JTHREAD_IPC.o \
+	$(OBJ_DIR)/JVEC.o \
+	$(OBJ_DIR)/JHASHMAP.o
+
+$(LIB_DIR)/libJTHREAD_IPC.a: $(JTHREAD_IPC_OBJS) | $(LIB_DIR)
+	ar rcs $@ $^
+
+# CREATE TEST FILES ####################################################
+$(BIN_DIR)/%_test: tests/%_test.c $(LIB_TARGETS) | $(BIN_DIR)
+	$(CC) $(CFLAGS) $(CPPFLAGS) -Isrc $< \
+	-L$(LIB_DIR) \
+	-lJARENA \
+	-lJHASHMAP \
+	-lJHASHSET \
+	-lJHELPER \
+	-lJVEC \
+	-lJTHREAD_IPC \
+	-o $@
+
+%: $(BIN_DIR)/%
+	ln -sf $^ $@
