@@ -60,6 +60,15 @@ static inline void* JVEC_get(JVEC* vec, size_t idx) {
 }
 
 /**
+ * Get the current len of the given vector.
+ \param[in] vector A pointer to a previously allocated JVEC
+ \return len on success, -1 on failure
+ */
+static inline size_t JVEC_len(JVEC* vec) {
+    return (vec) ? vec->len : 0;
+}
+
+/**
  * Append a variable to the end of the vector.
  * \param[out] vector A pointer to a previously allocated JVEC
  * \param[in] data_ptr Pointer to a piece of data you wish to append to the vector 
@@ -104,12 +113,6 @@ void* JVEC_pop(JVEC* vec);
  */
 void* JVEC_remove(JVEC *vec, size_t idx);
 
-/**
- * Get the current len of the given vector.
- \param[in] vector A pointer to a previously allocated JVEC
- \return len on success, -1 on failure
- */
-long JVEC_len(JVEC* vec);
 
 
 int JVEC_sort(JVEC* vec);
