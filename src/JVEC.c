@@ -288,7 +288,16 @@ int JVEC_sort(JVEC* vec) {
 
 
 void JVEC_free(JVEC** vec_ptr) {
+    JVEC* vec = *vec_ptr;
+    if (!vec) {
+        return;
+    }
 
+    if (vec->free_func) {
+        for (size_t i = 0; i < vec->len; i++) {
+            vec->free_func(vec->start[i]);
+        }
+    }
     free((*vec_ptr)->head);
     free(*vec_ptr);
 }
