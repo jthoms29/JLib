@@ -7,7 +7,7 @@ int resize_table(JHASHMAP* map, int action);
 bool find_idx(JHASHMAP* map, void* key, size_t* found_index);
 bool find_empty(JHASHMAP* map, void* key, size_t* found_index, size_t* hash_ret);
 
-JHASHMAP* JHASHMAP_new(size_t (*hash_func) (void* key), int (*key_compare_func) (const void* key1, const void* key2)) {
+JHASHMAP* JHASHMAP_new(size_t (*hash_func) (void* key), int (*key_compare_func) (const void* key1, const void* key2), void (*key_free_func) (void* key)) {
     // Allocate a new hashmap
     JHASHMAP* new_map = (JHASHMAP*) calloc(1, sizeof(*new_map));
     if (!new_map) {
@@ -27,6 +27,7 @@ JHASHMAP* JHASHMAP_new(size_t (*hash_func) (void* key), int (*key_compare_func) 
     new_map->vector = new_vector;
     new_map->hash_func = hash_func;
     new_map->key_compare_func = key_compare_func;
+    new_map->key_free_func = key_free_func;
     new_map->capacity = INITIAL_CAPACITY;
 
     return new_map;
@@ -90,6 +91,11 @@ void* JHASHMAP_remove(JHASHMAP* map, void* key) {
 
     void* ret = entry->value;
 
+    // free key if function passed when map created
+    if (map->key_free_func) {
+        map->key_free_func(entry->key);
+    }
+
    
     // resize at .25 load factor
     if (map->capacity > INITIAL_CAPACITY && map->occupied < map->capacity / 4) {
@@ -132,6 +138,20 @@ bool JHASHMAP_has(JHASHMAP* map, void* key) {
 }
 
 void JHASHMAP_free(JHASHMAP** map_ptr) {
+    JHASHMAP* map = *map_ptr;
+    if (!map) {
+        return;
+    }
+    
+    // free all keys
+    if (map->key_free_func) {
+        for (size_t i = 0; i < map->capacity; i++) {
+            if (map->vector[i].state == IN_USE) {
+                map->key_free_func(map->vector[i].key);
+            }
+        }
+    }
+
     free((*map_ptr)->vector);
     free(*map_ptr);
 }

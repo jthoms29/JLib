@@ -41,6 +41,8 @@ typedef struct JHASHMAP {
     size_t (*hash_func)(void* key);
     // Function needed to compare keys of some data type
     int (*key_compare_func)(const void* key1, const void* key2);
+    // Function to free keys
+    void (*key_free_func)(void* key);
     // The array that will hold the entries
     JHASHMAP_ENTRY* vector;
     // the current number of occupied indices of the vector
@@ -58,11 +60,12 @@ typedef struct JHASHMAP {
  * @note Must be freed using JHASHMAP_free
  * @param[in] hash_func Pointer to function used to hash keys
  * @param[in] key_compare_func Pointer to function used to compare keys. Should return 0 if equal
+ * @param[in] key_free_func Pointer to function used to free keys. Pass NULL if you do not want to free them.
  * @pre None
  * @post New JHASHMAP allocated on heap
  * @return Reference to new JHASHMAP
  */
-JHASHMAP* JHASHMAP_new(size_t (*hash_func) (void* key), int (*key_compare_func) (const void* key1, const void* key2));
+JHASHMAP* JHASHMAP_new(size_t (*hash_func) (void* key), int (*key_compare_func) (const void* key1, const void* key2), void (*key_free_func)(void* key));
 
 /**
  * @brief Add a key-value pair to the hashmap.
