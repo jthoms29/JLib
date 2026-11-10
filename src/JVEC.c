@@ -98,7 +98,7 @@ static inline int JVEC_append_INLINE(JVEC* vec, void* data) {
     // grow vec if needed
     if (!vec->r_space) {
         if (JVEC_resize(vec, GROW_RIGHT)) {
-            printf("whoops\n");  
+            return -1;
         }
     }
 
@@ -289,17 +289,17 @@ int JVEC_sort(JVEC* vec) {
 
 void JVEC_free(JVEC** vec_ptr) {
     JVEC* vec = *vec_ptr;
-    if (!vec) {
-        return;
-    }
-
     if (vec->free_func) {
-        for (size_t i = 0; i < vec->len; i++) {
-            vec->free_func(vec->start[i]);
+        size_t len = JVEC_len(vec);
+        for (size_t i = 0; i < len; i++) {
+            vec->free_func(JVEC_get(vec, i));
         }
     }
-    free((*vec_ptr)->head);
-    free(*vec_ptr);
+
+
+    free(vec->head);
+    free(vec);
+    *vec_ptr = NULL;
 }
 
 
