@@ -62,12 +62,17 @@ int JHASHMAP_add(JHASHMAP* map, void* key, void* value) {
     entry->hash = hash;
     // only increment num of elements if this isn't replacing a pre-existing element
     if (entry->state != IN_USE) {
+
+        if (entry->state == TOMB) {
+            map->tombstones--;
+        }
+
         map->occupied++;
         entry->state = IN_USE;
     }
 
-    // resize .5 load factor
-    if (map->occupied*2 > map->capacity) {
+    // resize .75 load factor
+    if (map->occupied > map->capacity * 0.75) {
         resize_table(map, GROW);
     }
     return 0;

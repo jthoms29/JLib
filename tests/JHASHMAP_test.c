@@ -13,7 +13,7 @@
 
 
 void test_create_map(void) {
-    JHASHMAP* map = JHASHMAP_new(string_hash, string_compare);
+    JHASHMAP* map = JHASHMAP_new(string_hash, string_compare, NULL);
     assert(map != NULL);
     assert(map->occupied == 0);
     assert(map->capacity == INITIAL_CAPACITY);
@@ -22,7 +22,7 @@ void test_create_map(void) {
 }
 
 void test_free(void) {
-    JHASHMAP* map = JHASHMAP_new(string_hash, string_compare);
+    JHASHMAP* map = JHASHMAP_new(string_hash, string_compare, NULL);
     //assert(JHASHMAP_free(map) == 0);
     printf("test_free passed\n");
 }
@@ -30,7 +30,7 @@ void test_free(void) {
 void test_add_and_get(size_t num) {
     printf("\nadd and get performance:\n");
 
-    JHASHMAP* map = JHASHMAP_new(string_hash, string_compare);
+    JHASHMAP* map = JHASHMAP_new(string_hash, string_compare, NULL);
 
     char** keys = gen_unique_strings(num, 128);
     char** vals = gen_unique_strings(num, 128);
@@ -41,7 +41,7 @@ void test_add_and_get(size_t num) {
         assert(!JHASHMAP_add(map, keys[i], vals[i]));
         // make sure load factor stays low as expected
         assert(map->occupied == i+1);
-        assert((double)map->occupied / (double) map->capacity <= 0.5);
+        assert((double)map->occupied / (double) map->capacity <= 0.75);
     }
     tm = cur_ms() - start;
     printf("%ld insertions in %ld ms\n", num, tm);
@@ -68,7 +68,7 @@ void test_remove(size_t num) {
     char** keys = gen_unique_strings(num, 128);
     char** vals = gen_unique_strings(num, 128);
 
-    JHASHMAP* map = JHASHMAP_new(string_hash, string_compare);
+    JHASHMAP* map = JHASHMAP_new(string_hash, string_compare, NULL);
     for (size_t i = 0; i < num; i++) {
         JHASHMAP_add(map, keys[i], vals[i]);
     }
@@ -92,7 +92,7 @@ void test_remove(size_t num) {
 void test_collision(size_t num) {
     printf("\ncollision performance:\n");
 
-    JHASHMAP* map = JHASHMAP_new(force_collide, string_compare);
+    JHASHMAP* map = JHASHMAP_new(force_collide, string_compare, NULL);
 
     char** keys = gen_unique_strings(num, 128);
     char** vals = gen_unique_strings(num, 128);
@@ -103,7 +103,7 @@ void test_collision(size_t num) {
         assert(!JHASHMAP_add(map, keys[i], vals[i]));
         // make sure load factor stays low as expected
         assert(map->occupied == i+1);
-        assert((double)map->occupied / (double) map->capacity <= 0.5);
+        assert((double)map->occupied / (double) map->capacity <= 0.75);
     }
     tm = cur_ms() - start;
     printf("%ld insertions in %ld ms\n", num, tm);
@@ -127,7 +127,7 @@ void test_collision(size_t num) {
 void test_tombstone(size_t num) {
     printf("\ntombstone performance:\n");
 
-    JHASHMAP* map = JHASHMAP_new(force_collide, string_compare);
+    JHASHMAP* map = JHASHMAP_new(force_collide, string_compare, NULL);
 
     char** keys = gen_unique_strings(num, 128);
     char** vals = gen_unique_strings(num, 128);
@@ -138,7 +138,7 @@ void test_tombstone(size_t num) {
         assert(!JHASHMAP_add(map, keys[i], vals[i]));
         // make sure load factor stays low as expected
         assert(map->occupied == i+1);
-        assert((double)map->occupied / (double) map->capacity <= 0.5);
+        assert((double)map->occupied / (double) map->capacity <= 0.75);
     }
     tm = cur_ms() - start;
     printf("%ld insertions in %ld ms\n", num, tm);
@@ -170,7 +170,7 @@ void test_replace(size_t num) {
 
     printf("\ntest replace performance\n");
 
-    JHASHMAP* map = JHASHMAP_new(string_hash, string_compare);
+    JHASHMAP* map = JHASHMAP_new(string_hash, string_compare, NULL);
     long start = cur_ms();
     for (size_t i = 0; i < num; i++) {
         JHASHMAP_add(map, key, vals[i]);
@@ -194,7 +194,7 @@ void test_primitive_performance(size_t num) {
 
     printf("\nprimitive types performance\n");
 
-    JHASHMAP* map = JHASHMAP_new(int_hash, int_compare);
+    JHASHMAP* map = JHASHMAP_new(int_hash, int_compare, NULL);
 
     int* keys = calloc(num, sizeof(*keys));
     int* vals = calloc(num, sizeof(*vals));
@@ -209,7 +209,7 @@ void test_primitive_performance(size_t num) {
         assert(!JHASHMAP_add(map, CAST_INT(keys[i]), CAST_INT(vals[i])));
         // make sure load factor stays low as expected
         assert(map->occupied == i+1);
-        assert((double)map->occupied / (double) map->capacity <= 0.5);
+        assert((double)map->occupied / (double) map->capacity <= 0.75);
     }
     tm = cur_ms() - start;
     printf("%ld insertions in %ld ms\n", num, tm);
@@ -231,7 +231,7 @@ void test_primitive_performance(size_t num) {
 }
 
 void fuzz_test(size_t num, size_t iter) {
-    JHASHMAP* map = JHASHMAP_new(string_hash, string_compare);
+    JHASHMAP* map = JHASHMAP_new(string_hash, string_compare, NULL);
 
     char** keys = gen_unique_strings(num, 64);
     char** vals = gen_unique_strings(num, 64);

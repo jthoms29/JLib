@@ -42,7 +42,7 @@ void test_add_and_get(size_t num) {
         assert(!JHASHSET_add(set, vals[i]));
         // make sure load factor stays low as expected
         assert(set->occupied == i+1);
-        assert((double)set->occupied / (double) set->capacity <= 0.5);
+        assert((double)set->occupied / (double) set->capacity <= 0.75);
     }
     tm = cur_ms() - start;
     printf("%ld insertions in %ld ms\n", num, tm);
@@ -100,7 +100,7 @@ void test_collision(size_t num) {
         assert(!JHASHSET_add(set, vals[i]));
         // make sure load factor stays low as expected
         assert(set->occupied == i+1);
-        assert((double)set->occupied / (double) set->capacity <= 0.5);
+        assert((double)set->occupied / (double) set->capacity <= 0.75);
     }
     tm = cur_ms() - start;
     printf("%ld insertions in %ld ms\n", num, tm);
@@ -131,7 +131,7 @@ void test_tombstone(size_t num) {
         assert(!JHASHSET_add(set, vals[i]));
         // make sure load factor stays low as expected
         assert(set->occupied == i+1);
-        assert((double)set->occupied / (double) set->capacity <= 0.5);
+        assert((double)set->occupied / (double) set->capacity <= 0.75);
     }
     tm = cur_ms() - start;
     printf("%ld insertions in %ld ms\n", num, tm);
@@ -191,7 +191,7 @@ void test_primitive_performance(size_t num) {
         assert(!JHASHSET_add(set, CAST_INT(vals[i])));
         // make sure load factor stays low as expected
         assert(set->occupied == i+1);
-        assert((double)set->occupied / (double) set->capacity <= 0.5);
+        assert((double)set->occupied / (double) set->capacity <= 0.75);
     }
     tm = cur_ms() - start;
     printf("%ld insertions in %ld ms\n", num, tm);

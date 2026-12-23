@@ -60,12 +60,13 @@ int JHASHSET_add(JHASHSET* set, void* val) {
 
     // only increment num of elements if this isn't replacing a pre-existing element
     if (entry->state != IN_USE) {
+
         set->occupied++;
         entry->state = IN_USE;
     }
 
-    // resize .5 load factor
-    if (set->occupied*2 > set->capacity) {
+    // resize .75 load factor
+    if (set->occupied > set->capacity *.75) {
         resize_set(set, GROW);
     }
     return 0;
