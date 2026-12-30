@@ -16,7 +16,15 @@ TEST_SRCS = $(wildcard tests/*_test.c)
 TEST_BINS = $(patsubst tests/%.c,$(BIN_DIR)/%,$(TEST_SRCS))
 TEST_TARGETS = $(patsubst $(BIN_DIR)/%, %, $(TEST_BINS))
 
-.PHONY: links
+
+# installation
+PREFIX ?= /usr/local
+INSTALL_LIB_DIR = $(DESTDIR)$(PREFIX)/lib
+INSTALL_INC_DIR = $(DESTDIR)$(PREFIX)/include/JLib
+
+HEADERS = $(wildcard src/*.h)
+
+.PHONY: all clean links install uninstall
 all: $(LIB_TARGETS) links
 
 clean:
@@ -63,3 +71,16 @@ links: $(TEST_BINS)
 		name=$$(basename $$f); \
 		ln -sfT $$f $$name; \
 	done
+
+# make installation dirs if don't exist,
+# copy a files into installation dir
+# copy h files into include dir
+install: $(LIB_TARGETS)
+	install -d $(INSTALL_LIB_DIR) $(INSTALL_INC_DIR)  
+	install -m 644 $(LIB_TARGETS) $(INSTALL_LIB_DIR)/
+	install -m 644 $(HEADERS) $(INSTALL_INC_DIR)/
+
+uninstall:
+	rm -f $(addprefix $(INSTALL_LIB_DIR)/,$(notdir $(LIB_TARGETS)))
+	rm -f $(addprefix $(INSTALL_INC_DIR)/,$(notdir $(HEADERS)))
+	rmdir $(INSTALL_INC_DIR)

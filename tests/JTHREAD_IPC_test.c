@@ -1,6 +1,7 @@
 #include <JTHREAD_IPC.h>
 #include <bits/pthreadtypes.h>
 #include <pthread.h>
+#include <assert.h>
 pthread_t t1;
 pthread_t t2;
 JTHREAD_DIR* dir;
@@ -11,7 +12,14 @@ void* test1(void* arg) {
     char msg[8];
     strcpy(msg, "hello1");
     printf("sending\n");
-    JTHREAD_IPC_send(dir, t2, msg);
+    for (int i = 0; i < 10000; i++) {
+        JTHREAD_IPC_send(dir, t2, msg);
+        char* msg = JTHREAD_IPC_recv(dir)->message;
+        if (msg == NULL) {
+            printf("i");
+        }
+        printf("%s\n", msg);
+    }
     printf("1 Unblocked");
 }
 
@@ -19,10 +27,11 @@ void* test2(void* arg) {
     printf("hello2\n");
     JTHREAD_IPC_thread_init(dir);
     char msg[8];
-    JTHREAD_IPC_recv(dir);
-    printf("2 Unblocked");
     strcpy(msg, "hello2");
+    for(int i = 0; i < 10000; i++) {
+    JTHREAD_IPC_recv(dir);
     JTHREAD_IPC_reply(dir, t1, msg);
+    }
 }
 
 int main(void) {

@@ -3,6 +3,7 @@
 #include <stdint.h>
 #include <JHELPER.h>
 
+
 void test_append_retrieve(size_t num) {
     char** vals = gen_unique_strings(num, 32);
     JVEC* vec = JVEC_new(NULL, NULL);
@@ -212,6 +213,33 @@ void test_remove_middle(size_t num) {
     free_unique_strings(vals, num);
 }
 
+void test_refill(size_t num) {
+    char** vals = gen_unique_strings(num, 32);
+    JVEC* vec = JVEC_new(NULL, NULL);
+
+    printf("\nRefill performance:\n");
+    for (size_t i = 0; i < num; i++) {
+        JVEC_append(vec, vals[i]);
+        assert(vec->len == i+1);
+    }
+    for (size_t i = 0; i < num; i++) {
+        char* ret = JVEC_pop(vec);
+        assert(ret == vals[num-i-1]);
+    }
+    size_t tm, cur = cur_ms();
+    // now refill
+    for (size_t i = 0; i < num; i++) {
+        JVEC_append(vec, vals[i]);
+        assert(vec->len == i+1);
+    }
+    tm = cur - cur_ms();
+    printf("%ld refills in %ld ms\n", num, tm);
+    printf("%ld len, %ld l_space, %ld r_space\n", vec->len, vec->l_space, vec->r_space);
+
+    JVEC_free(&vec);
+    free_unique_strings(vals, num);
+}
+
 void print_vec(JVEC* vec);
 void test_sort(int num) {
     printf("\nsort performance\n");
@@ -338,6 +366,7 @@ int main(void) {
     test_remove_forward(100000);
     test_remove_backward(100000);
     test_remove_middle(100000);
+    test_refill(100000);
     test_sort(100000);
     fuzz_test(100000, 1000000);
     //visual();
